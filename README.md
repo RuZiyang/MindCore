@@ -3,7 +3,7 @@
 **The Cognitive Kernel of Your Digital Existence**
 
 [![Builders: Steven Ru](https://img.shields.io/badge/Builders-Steven_Ru-blue?style=flat-square&logo=github)](https://github.com/RuZiyang)
-[![Version: 1.1.0-beta-20260319-1](https://img.shields.io/badge/Version-1.1.0--beta--20260319--1-purple?style=flat-square&logo=semver)](https://github.com/RuZiyang/MindCore)
+[![Version: 1.1.0-beta-20260320-1](https://img.shields.io/badge/Version-1.1.0--beta--20260320--1-purple?style=flat-square&logo=semver)](https://github.com/RuZiyang/MindCore)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square&logo=opensourceinitiative)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Node](https://img.shields.io/badge/Node.js-20+-339933?style=flat-square&logo=nodedotjs)](https://nodejs.org/)
