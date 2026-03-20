@@ -1,7 +1,7 @@
 {
-  "name": "@openclaw/matrix",
+  "name": "@mindcore/matrix",
   "version": "2026.3.14",
-  "description": "OpenClaw Matrix channel plugin",
+  "description": "MindCore Matrix channel plugin",
   "type": "module",
   "dependencies": {
     "@mariozechner/pi-agent-core": "0.58.0",
@@ -11,7 +11,7 @@
     "music-metadata": "^11.12.3",
     "zod": "^4.3.6"
   },
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ],
@@ -27,7 +27,7 @@
       "quickstartAllowFrom": true
     },
     "install": {
-      "npmSpec": "@openclaw/matrix",
+      "npmSpec": "@mindcore/matrix",
       "localPath": "extensions/matrix",
       "defaultChoice": "npm"
     },

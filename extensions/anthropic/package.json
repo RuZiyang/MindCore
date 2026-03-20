@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/anthropic-provider",
+  "name": "@mindcore/anthropic-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Anthropic provider plugin",
+  "description": "MindCore Anthropic provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

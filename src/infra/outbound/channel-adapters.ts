@@ -1,14 +1,14 @@
 import type { TopLevelComponents } from "@buape/carbon";
 import { getChannelPlugin } from "../../channels/plugins/index.js";
 import type { ChannelId } from "../../channels/plugins/types.js";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { MindCoreConfig } from "../../config/config.js";
 
 export type CrossContextComponentsBuilder = (message: string) => TopLevelComponents[];
 
 export type CrossContextComponentsFactory = (params: {
   originLabel: string;
   message: string;
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   accountId?: string | null;
 }) => TopLevelComponents[];
 

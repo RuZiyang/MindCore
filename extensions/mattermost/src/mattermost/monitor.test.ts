@@ -1,4 +1,4 @@
-import type { OpenClawConfig } from "openclaw/plugin-sdk/mattermost";
+import type { MindCoreConfig } from "mindcore/plugin-sdk/mattermost";
 import { describe, expect, it, vi } from "vitest";
 import { resolveMattermostAccount } from "./accounts.js";
 import {
@@ -31,7 +31,7 @@ function resolveRequireMentionForTest(params: MattermostRequireMentionResolverIn
   return true;
 }
 
-function evaluateMentionGateForMessage(params: { cfg: OpenClawConfig; threadRootId?: string }) {
+function evaluateMentionGateForMessage(params: { cfg: MindCoreConfig; threadRootId?: string }) {
   const account = resolveMattermostAccount({ cfg: params.cfg, accountId: "default" });
   const resolver = vi.fn(resolveRequireMentionForTest);
   const input: MattermostMentionGateInput = {
@@ -55,7 +55,7 @@ function evaluateMentionGateForMessage(params: { cfg: OpenClawConfig; threadRoot
 
 describe("mattermost mention gating", () => {
   it("accepts unmentioned root channel posts in onmessage mode", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         mattermost: {
           chatmode: "onmessage",
@@ -76,7 +76,7 @@ describe("mattermost mention gating", () => {
   });
 
   it("accepts unmentioned thread replies in onmessage mode", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         mattermost: {
           chatmode: "onmessage",
@@ -96,7 +96,7 @@ describe("mattermost mention gating", () => {
   });
 
   it("rejects unmentioned channel posts in oncall mode", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         mattermost: {
           chatmode: "oncall",

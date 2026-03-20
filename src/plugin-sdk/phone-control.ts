@@ -2,8 +2,8 @@
 // Keep this list additive and scoped to symbols used under extensions/phone-control.
 
 export type {
-  OpenClawPluginApi,
-  OpenClawPluginCommandDefinition,
-  OpenClawPluginService,
+  MindCorePluginApi,
+  MindCorePluginCommandDefinition,
+  MindCorePluginService,
   PluginCommandContext,
 } from "../plugins/types.js";

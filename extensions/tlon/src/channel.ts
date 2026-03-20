@@ -3,8 +3,8 @@ import { configureClient } from "@tloncorp/api";
 import type {
   ChannelOutboundAdapter,
   ChannelPlugin,
-  OpenClawConfig,
-} from "openclaw/plugin-sdk/tlon";
+  MindCoreConfig,
+} from "mindcore/plugin-sdk/tlon";
 import { tlonChannelConfigSchema } from "./config-schema.js";
 import { monitorTlonProvider } from "./monitor/index.js";
 import { tlonSetupAdapter } from "./setup-core.js";
@@ -91,7 +91,7 @@ type ConfiguredTlonAccount = ResolvedTlonAccount & {
 };
 
 function resolveOutboundContext(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   accountId?: string | null;
   to: string;
 }) {
@@ -246,7 +246,7 @@ export const tlonPlugin: ChannelPlugin = {
               enabled,
             },
           },
-        } as OpenClawConfig;
+        } as MindCoreConfig;
       }
       return {
         ...cfg,
@@ -263,7 +263,7 @@ export const tlonPlugin: ChannelPlugin = {
             },
           },
         },
-      } as OpenClawConfig;
+      } as MindCoreConfig;
     },
     deleteAccount: ({ cfg, accountId }) => {
       const useDefault = !accountId || accountId === "default";
@@ -281,7 +281,7 @@ export const tlonPlugin: ChannelPlugin = {
             ...cfg.channels,
             tlon: rest,
           },
-        } as OpenClawConfig;
+        } as MindCoreConfig;
       }
       const { [accountId]: _removed, ...remainingAccounts } = cfg.channels?.tlon?.accounts ?? {};
       return {
@@ -293,7 +293,7 @@ export const tlonPlugin: ChannelPlugin = {
             accounts: remainingAccounts,
           },
         },
-      } as OpenClawConfig;
+      } as MindCoreConfig;
     },
     isConfigured: (account) => account.configured,
     describeAccount: (account) => ({
@@ -399,7 +399,7 @@ export const tlonPlugin: ChannelPlugin = {
         lastError: runtime?.lastError ?? null,
         probe,
       };
-      return snapshot as import("openclaw/plugin-sdk/tlon").ChannelAccountSnapshot;
+      return snapshot as import("mindcore/plugin-sdk/tlon").ChannelAccountSnapshot;
     },
   },
   gateway: {
@@ -409,7 +409,7 @@ export const tlonPlugin: ChannelPlugin = {
         accountId: account.accountId,
         ship: account.ship,
         url: account.url,
-      } as import("openclaw/plugin-sdk/tlon").ChannelAccountSnapshot);
+      } as import("mindcore/plugin-sdk/tlon").ChannelAccountSnapshot);
       ctx.log?.info(`[${account.accountId}] starting Tlon provider for ${account.ship ?? "tlon"}`);
       return monitorTlonProvider({
         runtime: ctx.runtime,

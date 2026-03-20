@@ -1,14 +1,14 @@
 {
-  "name": "@openclaw/llm-task",
+  "name": "@mindcore/llm-task",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw JSON-only LLM task plugin",
+  "description": "MindCore JSON-only LLM task plugin",
   "type": "module",
   "dependencies": {
     "@sinclair/typebox": "0.34.48",
     "ajv": "^8.18.0"
   },
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

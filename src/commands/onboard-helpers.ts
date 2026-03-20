@@ -4,7 +4,7 @@ import path from "node:path";
 import { inspect } from "node:util";
 import { cancel, isCancel } from "@clack/prompts";
 import { DEFAULT_AGENT_WORKSPACE_DIR, ensureAgentWorkspace } from "../agents/workspace.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { MindCoreConfig } from "../config/config.js";
 import { CONFIG_PATH } from "../config/config.js";
 import { resolveAgentModelPrimaryValue } from "../config/model-input.js";
 import { resolveSessionTranscriptsDirForAgent } from "../config/sessions.js";
@@ -17,6 +17,7 @@ import { isWSL } from "../infra/wsl.js";
 import { runCommandWithTimeout } from "../process/exec.js";
 import type { RuntimeEnv } from "../runtime.js";
 import { stylePromptTitle } from "../terminal/prompt-style.js";
+import { theme } from "../terminal/theme.js";
 import {
   CONFIG_DIR,
   resolveUserPath,
@@ -37,7 +38,7 @@ export function guardCancel<T>(value: T | symbol, runtime: RuntimeEnv): T {
   return value;
 }
 
-export function summarizeExistingConfig(config: OpenClawConfig): string {
+export function summarizeExistingConfig(config: MindCoreConfig): string {
   const rows: string[] = [];
   const defaults = config.agents?.defaults;
   if (defaults?.workspace) {
@@ -98,23 +99,65 @@ export function validateGatewayPasswordInput(value: unknown): string | undefined
   return undefined;
 }
 
+// MindCore ASCII art with blue gradient
+const MINDCORE_ASCII = [
+  "",
+  "    ███╗   ███╗██╗███╗   ██╗██████╗      ██████╗ ██████╗ ██████╗ ███████╗",
+  "    ████╗ ████║██║████╗  ██║██╔══██╗    ██╔════╝██╔═══██╗██╔══██╗██╔════╝",
+  "    ██╔████╔██║██║██╔██╗ ██║██║  ██║    ██║     ██║   ██║██████╔╝█████╗  ",
+  "    ██║╚██╔╝██║██║██║╚██╗██║██║  ██║    ██║     ██║   ██║██╔══██╗██╔══╝  ",
+  "    ██║ ╚═╝ ██║██║██║ ╚████║██████╔╝    ╚██████╗╚██████╔╝██║  ██║███████╗",
+  "    ╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═════╝      ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝",
+  "",
+];
+
+function colorizeArtLine(line: string, lineIndex: number, totalLines: number): string {
+  const gradientPos = lineIndex / Math.max(totalLines - 1, 1);
+
+  // Apply gradient color based on position
+  // Top = medium blue, Middle = bright blue, Bottom = soft blue
+  let colorFn: (text: string) => string;
+  if (gradientPos < 0.33) {
+    colorFn = theme.accent;
+  } else if (gradientPos < 0.66) {
+    colorFn = theme.accentBright;
+  } else {
+    colorFn = theme.accentSoft;
+  }
+
+  // Colorize block characters
+  return line
+    .split("")
+    .map((char) => {
+      if (char === "█" || char === "▀" || char === "▄") {
+        return colorFn(char);
+      }
+      return char;
+    })
+    .join("");
+}
+
 export function printWizardHeader(runtime: RuntimeEnv) {
-  const header = [
-    "▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄",
-    "██░▄▄▄░██░▄▄░██░▄▄▄██░▀██░██░▄▄▀██░████░▄▄▀██░███░██",
-    "██░███░██░▀▀░██░▄▄▄██░█░█░██░█████░████░▀▀░██░█░█░██",
-    "██░▀▀▀░██░█████░▀▀▀██░██▄░██░▀▀▄██░▀▀░█░██░██▄▀▄▀▄██",
-    "▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀",
-    "                  🦞 OPENCLAW 🦞                    ",
-    " ",
-  ].join("\n");
-  runtime.log(header);
+  const artLines = MINDCORE_ASCII.filter((line) => line.trim());
+  const totalLines = artLines.length;
+
+  let lineIndex = 0;
+  const coloredHeader = MINDCORE_ASCII.map((line) => {
+    if (!line.trim()) {
+      return line;
+    }
+    const coloredLine = colorizeArtLine(line, lineIndex, totalLines);
+    lineIndex++;
+    return coloredLine;
+  }).join("\n");
+
+  runtime.log(coloredHeader);
 }
 
 export function applyWizardMetadata(
-  cfg: OpenClawConfig,
+  cfg: MindCoreConfig,
   params: { command: string; mode: OnboardMode },
-): OpenClawConfig {
+): MindCoreConfig {
   const commit = process.env.GIT_COMMIT?.trim() || process.env.GIT_SHA?.trim() || undefined;
   return {
     ...cfg,
@@ -221,8 +264,8 @@ export function formatControlUiSshHint(params: {
     localUrl,
     authedUrl,
     "Docs:",
-    "https://docs.openclaw.ai/gateway/remote",
-    "https://docs.openclaw.ai/web/control-ui",
+    "https://docs.mindcore.ai/gateway/remote",
+    "https://docs.mindcore.ai/web/control-ui",
   ]
     .filter(Boolean)
     .join("\n");

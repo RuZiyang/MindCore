@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   createConfigIO: vi.fn().mockReturnValue({
-    configPath: "/tmp/openclaw-dev/openclaw.json",
+    configPath: "/tmp/mindcore-dev/mindcore.json",
   }),
 }));
 
@@ -14,12 +14,12 @@ import { formatConfigPath, logConfigUpdated } from "./logging.js";
 
 describe("config logging", () => {
   it("formats the live config path when no explicit path is provided", () => {
-    expect(formatConfigPath()).toBe("/tmp/openclaw-dev/openclaw.json");
+    expect(formatConfigPath()).toBe("/tmp/mindcore-dev/mindcore.json");
   });
 
   it("logs the live config path when no explicit path is provided", () => {
     const runtime = { log: vi.fn() };
     logConfigUpdated(runtime as never);
-    expect(runtime.log).toHaveBeenCalledWith("Updated /tmp/openclaw-dev/openclaw.json");
+    expect(runtime.log).toHaveBeenCalledWith("Updated /tmp/mindcore-dev/mindcore.json");
   });
 });

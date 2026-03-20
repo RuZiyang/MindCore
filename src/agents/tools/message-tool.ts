@@ -13,7 +13,7 @@ import {
 } from "../../channels/plugins/types.js";
 import { resolveCommandSecretRefsViaGateway } from "../../cli/command-secret-gateway.js";
 import { getChannelsCommandSecretTargetIds } from "../../cli/command-secret-targets.js";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { MindCoreConfig } from "../../config/config.js";
 import { loadConfig } from "../../config/config.js";
 import { GATEWAY_CLIENT_IDS, GATEWAY_CLIENT_MODES } from "../../gateway/protocol/client-info.js";
 import { getToolResult, runMessageAction } from "../../infra/outbound/message-action-runner.js";
@@ -562,7 +562,7 @@ const MessageToolSchema = buildMessageToolSchemaFromActions(AllMessageActions, {
 type MessageToolOptions = {
   agentAccountId?: string;
   agentSessionKey?: string;
-  config?: OpenClawConfig;
+  config?: MindCoreConfig;
   currentChannelId?: string;
   currentChannelProvider?: string;
   currentThreadTs?: string;
@@ -575,7 +575,7 @@ type MessageToolOptions = {
 };
 
 function resolveMessageToolSchemaActions(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
   currentChannelId?: string;
 }): string[] {
@@ -608,7 +608,7 @@ function resolveMessageToolSchemaActions(params: {
 
 function resolveIncludeCapability(
   params: {
-    cfg: OpenClawConfig;
+    cfg: MindCoreConfig;
     currentChannelProvider?: string;
   },
   capability: ChannelMessageCapability,
@@ -627,42 +627,42 @@ function resolveIncludeCapability(
 }
 
 function resolveIncludeComponents(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
 }): boolean {
   return resolveIncludeCapability(params, "components");
 }
 
 function resolveIncludeInteractive(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
 }): boolean {
   return resolveIncludeCapability(params, "interactive");
 }
 
 function resolveIncludeButtons(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
 }): boolean {
   return resolveIncludeCapability(params, "buttons");
 }
 
 function resolveIncludeCards(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
 }): boolean {
   return resolveIncludeCapability(params, "cards");
 }
 
 function resolveIncludeBlocks(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
 }): boolean {
   return resolveIncludeCapability(params, "blocks");
 }
 
 function resolveIncludeTelegramPollExtras(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
 }): boolean {
   return listChannelSupportedActions({
@@ -672,7 +672,7 @@ function resolveIncludeTelegramPollExtras(params: {
 }
 
 function buildMessageToolSchema(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   currentChannelProvider?: string;
   currentChannelId?: string;
 }) {
@@ -729,7 +729,7 @@ function filterActionsForContext(params: {
 }
 
 function buildMessageToolDescription(options?: {
-  config?: OpenClawConfig;
+  config?: MindCoreConfig;
   currentChannel?: string;
   currentChannelId?: string;
 }): string {

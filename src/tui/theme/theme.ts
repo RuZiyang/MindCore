@@ -46,7 +46,7 @@ function pickHigherContrastText(r: number, g: number, b: number): boolean {
 }
 
 function isLightBackground(): boolean {
-  const explicit = process.env.OPENCLAW_THEME?.toLowerCase();
+  const explicit = process.env.MINDCORE_THEME?.toLowerCase();
   if (explicit === "light") {
     return true;
   }
@@ -81,23 +81,23 @@ export const lightMode = isLightBackground();
 export const darkPalette = {
   text: "#E8E3D5",
   dim: "#7B7F87",
-  accent: "#F6C453",
-  accentSoft: "#F2A65A",
+  accent: "#00AAFF",
+  accentSoft: "#4DB8FF",
   border: "#3C414B",
   userBg: "#2B2F36",
   userText: "#F3EEE0",
   systemText: "#9BA3B2",
-  toolPendingBg: "#1F2A2F",
+  toolPendingBg: "#1A2530",
   toolSuccessBg: "#1E2D23",
   toolErrorBg: "#2F1F1F",
-  toolTitle: "#F6C453",
+  toolTitle: "#00AAFF",
   toolOutput: "#E1DACB",
   quote: "#8CC8FF",
   quoteBorder: "#3B4D6B",
-  code: "#F0C987",
+  code: "#6BB3FF",
   codeBlock: "#1E232A",
   codeBorder: "#343A45",
-  link: "#7DD3A5",
+  link: "#00AAFF",
   error: "#F97066",
   success: "#7DD3A5",
 } as const;
@@ -105,23 +105,23 @@ export const darkPalette = {
 export const lightPalette = {
   text: "#1E1E1E",
   dim: "#5B6472",
-  accent: "#B45309",
-  accentSoft: "#C2410C",
+  accent: "#0077CC",
+  accentSoft: "#0099FF",
   border: "#5B6472",
   userBg: "#F3F0E8",
   userText: "#1E1E1E",
   systemText: "#4B5563",
-  toolPendingBg: "#EFF6FF",
+  toolPendingBg: "#E6F4FF",
   toolSuccessBg: "#ECFDF5",
   toolErrorBg: "#FEF2F2",
-  toolTitle: "#B45309",
+  toolTitle: "#0077CC",
   toolOutput: "#374151",
   quote: "#1D4ED8",
   quoteBorder: "#2563EB",
-  code: "#92400E",
+  code: "#0055AA",
   codeBlock: "#F9FAFB",
-  codeBorder: "#92400E",
-  link: "#047857",
+  codeBorder: "#0055AA",
+  link: "#0077CC",
   error: "#DC2626",
   success: "#047857",
 } as const;

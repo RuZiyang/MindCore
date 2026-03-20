@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/together-provider",
+  "name": "@mindcore/together-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Together provider plugin",
+  "description": "MindCore Together provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

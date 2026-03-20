@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/synthetic-provider",
+  "name": "@mindcore/synthetic-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Synthetic provider plugin",
+  "description": "MindCore Synthetic provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

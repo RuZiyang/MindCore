@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/ollama-provider",
+  "name": "@mindcore/ollama-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Ollama provider plugin",
+  "description": "MindCore Ollama provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

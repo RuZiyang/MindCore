@@ -6,8 +6,8 @@ import { resolveBundledPluginsDir } from "./bundled-dir.js";
 
 const tempDirs: string[] = [];
 const originalCwd = process.cwd();
-const originalBundledDir = process.env.OPENCLAW_BUNDLED_PLUGINS_DIR;
-const originalWatchMode = process.env.OPENCLAW_WATCH_MODE;
+const originalBundledDir = process.env.MINDCORE_BUNDLED_PLUGINS_DIR;
+const originalWatchMode = process.env.MINDCORE_WATCH_MODE;
 
 function makeRepoRoot(prefix: string): string {
   const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -18,14 +18,14 @@ function makeRepoRoot(prefix: string): string {
 afterEach(() => {
   process.chdir(originalCwd);
   if (originalBundledDir === undefined) {
-    delete process.env.OPENCLAW_BUNDLED_PLUGINS_DIR;
+    delete process.env.MINDCORE_BUNDLED_PLUGINS_DIR;
   } else {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = originalBundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = originalBundledDir;
   }
   if (originalWatchMode === undefined) {
-    delete process.env.OPENCLAW_WATCH_MODE;
+    delete process.env.MINDCORE_WATCH_MODE;
   } else {
-    process.env.OPENCLAW_WATCH_MODE = originalWatchMode;
+    process.env.MINDCORE_WATCH_MODE = originalWatchMode;
   }
   for (const dir of tempDirs.splice(0, tempDirs.length)) {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -34,17 +34,17 @@ afterEach(() => {
 
 describe("resolveBundledPluginsDir", () => {
   it("prefers source extensions from the package root in watch mode", () => {
-    const repoRoot = makeRepoRoot("openclaw-bundled-dir-watch-");
+    const repoRoot = makeRepoRoot("mindcore-bundled-dir-watch-");
     fs.mkdirSync(path.join(repoRoot, "extensions"), { recursive: true });
     fs.mkdirSync(path.join(repoRoot, "dist", "extensions"), { recursive: true });
     fs.writeFileSync(
       path.join(repoRoot, "package.json"),
-      `${JSON.stringify({ name: "openclaw" }, null, 2)}\n`,
+      `${JSON.stringify({ name: "mindcore" }, null, 2)}\n`,
       "utf8",
     );
 
     process.chdir(repoRoot);
-    process.env.OPENCLAW_WATCH_MODE = "1";
+    process.env.MINDCORE_WATCH_MODE = "1";
 
     expect(fs.realpathSync(resolveBundledPluginsDir() ?? "")).toBe(
       fs.realpathSync(path.join(repoRoot, "extensions")),

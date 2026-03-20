@@ -1,4 +1,4 @@
-import { emptyPluginConfigSchema, type OpenClawPluginApi } from "openclaw/plugin-sdk/core";
+import { emptyPluginConfigSchema, type MindCorePluginApi } from "mindcore/plugin-sdk/core";
 import { buildVercelAiGatewayProvider } from "../../src/agents/models-config.providers.discovery.js";
 import {
   applyVercelAiGatewayConfig,
@@ -13,7 +13,7 @@ const vercelAiGatewayPlugin = {
   name: "Vercel AI Gateway Provider",
   description: "Bundled Vercel AI Gateway provider plugin",
   configSchema: emptyPluginConfigSchema(),
-  register(api: OpenClawPluginApi) {
+  register(api: MindCorePluginApi) {
     api.registerProvider({
       id: PROVIDER_ID,
       label: "Vercel AI Gateway",

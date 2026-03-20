@@ -15,7 +15,7 @@ x-i18n:
 
 # 发布策略
 
-OpenClaw 有三个公开发布渠道：
+MindCore 有三个公开发布渠道：
 
 - stable：带标签的正式发布，发布到 npm `latest`
 - beta：预发布标签，发布到 npm `beta`
@@ -40,9 +40,9 @@ OpenClaw 有三个公开发布渠道：
 
 ## 公开参考
 
-- [`.github/workflows/openclaw-npm-release.yml`](https://github.com/openclaw/openclaw/blob/main/.github/workflows/openclaw-npm-release.yml)
-- [`scripts/openclaw-npm-release-check.ts`](https://github.com/openclaw/openclaw/blob/main/scripts/openclaw-npm-release-check.ts)
+- [`.github/workflows/mindcore-npm-release.yml`](https://github.com/mindcore/mindcore/blob/main/.github/workflows/mindcore-npm-release.yml)
+- [`scripts/mindcore-npm-release-check.ts`](https://github.com/mindcore/mindcore/blob/main/scripts/mindcore-npm-release-check.ts)
 
 维护者使用
-[`openclaw/maintainers/release/README.md`](https://github.com/openclaw/maintainers/blob/main/release/README.md)
+[`mindcore/maintainers/release/README.md`](https://github.com/mindcore/maintainers/blob/main/release/README.md)
 中的私有发布文档作为实际操作手册。

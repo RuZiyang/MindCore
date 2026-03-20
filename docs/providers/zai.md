@@ -1,7 +1,7 @@
 ---
-summary: "Use Z.AI (GLM models) with OpenClaw"
+summary: "Use Z.AI (GLM models) with MindCore"
 read_when:
-  - You want Z.AI / GLM models in OpenClaw
+  - You want Z.AI / GLM models in MindCore
   - You need a simple ZAI_API_KEY setup
 title: "Z.AI"
 ---
@@ -9,23 +9,23 @@ title: "Z.AI"
 # Z.AI
 
 Z.AI is the API platform for **GLM** models. It provides REST APIs for GLM and uses API keys
-for authentication. Create your API key in the Z.AI console. OpenClaw uses the `zai` provider
+for authentication. Create your API key in the Z.AI console. MindCore uses the `zai` provider
 with a Z.AI API key.
 
 ## CLI setup
 
 ```bash
 # Coding Plan Global, recommended for Coding Plan users
-openclaw onboard --auth-choice zai-coding-global
+mindcore onboard --auth-choice zai-coding-global
 
 # Coding Plan CN (China region), recommended for Coding Plan users
-openclaw onboard --auth-choice zai-coding-cn
+mindcore onboard --auth-choice zai-coding-cn
 
 # General API
-openclaw onboard --auth-choice zai-global
+mindcore onboard --auth-choice zai-global
 
 # General API CN (China region)
-openclaw onboard --auth-choice zai-cn
+mindcore onboard --auth-choice zai-cn
 ```
 
 ## Config snippet

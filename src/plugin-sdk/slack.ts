@@ -1,9 +1,9 @@
-export type { OpenClawConfig } from "../config/config.js";
+export type { MindCoreConfig } from "../config/config.js";
 export type { SlackAccountConfig } from "../config/types.slack.js";
 export type {
   ChannelMessageActionContext,
   ChannelPlugin,
-  OpenClawPluginApi,
+  MindCorePluginApi,
   PluginRuntime,
 } from "./channel-plugin-common.js";
 export {

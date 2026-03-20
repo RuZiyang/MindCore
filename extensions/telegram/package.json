@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/telegram",
+  "name": "@mindcore/telegram",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Telegram channel plugin",
+  "description": "MindCore Telegram channel plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ],

@@ -38,7 +38,7 @@ const {
   getActivePluginRegistry,
   getActivePluginRegistryKey,
   getGlobalHookRunner,
-  loadOpenClawPlugins,
+  loadMindCorePlugins,
   resetGlobalHookRunner,
   setActivePluginRegistry,
 } = await importFreshPluginTestModules();
@@ -63,9 +63,9 @@ function mkdirSafe(dir: string) {
   chmodSafeDir(dir);
 }
 
-const fixtureRoot = mkdtempSafe(path.join(os.tmpdir(), "openclaw-plugin-"));
+const fixtureRoot = mkdtempSafe(path.join(os.tmpdir(), "mindcore-plugin-"));
 let tempDirIndex = 0;
-const prevBundledDir = process.env.OPENCLAW_BUNDLED_PLUGINS_DIR;
+const prevBundledDir = process.env.MINDCORE_BUNDLED_PLUGINS_DIR;
 const EMPTY_PLUGIN_SCHEMA = { type: "object", additionalProperties: false, properties: {} };
 let cachedBundledTelegramDir = "";
 let cachedBundledMemoryDir = "";
@@ -111,7 +111,7 @@ function writePlugin(params: {
   const file = path.join(dir, filename);
   fs.writeFileSync(file, params.body, "utf-8");
   fs.writeFileSync(
-    path.join(dir, "openclaw.plugin.json"),
+    path.join(dir, "mindcore.plugin.json"),
     JSON.stringify(
       {
         id: params.id,
@@ -131,8 +131,8 @@ function loadBundledMemoryPluginRegistry(options?: {
   pluginFilename?: string;
 }) {
   if (!options && cachedBundledMemoryDir) {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = cachedBundledMemoryDir;
-    return loadOpenClawPlugins({
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = cachedBundledMemoryDir;
+    return loadMindCorePlugins({
       cache: false,
       workspaceDir: cachedBundledMemoryDir,
       config: {
@@ -160,7 +160,7 @@ function loadBundledMemoryPluginRegistry(options?: {
           name: options.packageMeta.name,
           version: options.packageMeta.version,
           description: options.packageMeta.description,
-          openclaw: { extensions: [`./${pluginFilename}`] },
+          mindcore: { extensions: [`./${pluginFilename}`] },
         },
         null,
         2,
@@ -180,9 +180,9 @@ function loadBundledMemoryPluginRegistry(options?: {
   if (!options) {
     cachedBundledMemoryDir = bundledDir;
   }
-  process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
+  process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
 
-  return loadOpenClawPlugins({
+  return loadMindCorePlugins({
     cache: false,
     workspaceDir: bundledDir,
     config: {
@@ -205,27 +205,27 @@ function setupBundledTelegramPlugin() {
       filename: "telegram.cjs",
     });
   }
-  process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = cachedBundledTelegramDir;
+  process.env.MINDCORE_BUNDLED_PLUGINS_DIR = cachedBundledTelegramDir;
 }
 
-function expectTelegramLoaded(registry: ReturnType<typeof loadOpenClawPlugins>) {
+function expectTelegramLoaded(registry: ReturnType<typeof loadMindCorePlugins>) {
   const telegram = registry.plugins.find((entry) => entry.id === "telegram");
   expect(telegram?.status).toBe("loaded");
   expect(registry.channels.some((entry) => entry.plugin.id === "telegram")).toBe(true);
 }
 
 function useNoBundledPlugins() {
-  process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
+  process.env.MINDCORE_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
 }
 
 function loadRegistryFromSinglePlugin(params: {
   plugin: TempPlugin;
   pluginConfig?: Record<string, unknown>;
   includeWorkspaceDir?: boolean;
-  options?: Omit<Parameters<typeof loadOpenClawPlugins>[0], "cache" | "workspaceDir" | "config">;
+  options?: Omit<Parameters<typeof loadMindCorePlugins>[0], "cache" | "workspaceDir" | "config">;
 }) {
   const pluginConfig = params.pluginConfig ?? {};
-  return loadOpenClawPlugins({
+  return loadMindCorePlugins({
     cache: false,
     ...(params.includeWorkspaceDir === false ? {} : { workspaceDir: params.plugin.dir }),
     ...params.options,
@@ -262,7 +262,7 @@ function createEscapingEntryFixture(params: { id: string; sourceBody: string }) 
   const linkedEntry = path.join(pluginDir, "entry.cjs");
   fs.writeFileSync(outsideEntry, params.sourceBody, "utf-8");
   fs.writeFileSync(
-    path.join(pluginDir, "openclaw.plugin.json"),
+    path.join(pluginDir, "mindcore.plugin.json"),
     JSON.stringify(
       {
         id: params.id,
@@ -289,7 +289,7 @@ function createPluginSdkAliasFixture(params?: {
   mkdirSafe(path.dirname(distFile));
   fs.writeFileSync(
     path.join(root, "package.json"),
-    JSON.stringify({ name: "openclaw", type: "module" }, null, 2),
+    JSON.stringify({ name: "mindcore", type: "module" }, null, 2),
     "utf-8",
   );
   fs.writeFileSync(srcFile, params?.srcBody ?? "export {};\n", "utf-8");
@@ -305,7 +305,7 @@ function createExtensionApiAliasFixture(params?: { srcBody?: string; distBody?: 
   mkdirSafe(path.dirname(distFile));
   fs.writeFileSync(
     path.join(root, "package.json"),
-    JSON.stringify({ name: "openclaw", type: "module" }, null, 2),
+    JSON.stringify({ name: "mindcore", type: "module" }, null, 2),
     "utf-8",
   );
   fs.writeFileSync(srcFile, params?.srcBody ?? "export {};\n", "utf-8");
@@ -321,7 +321,7 @@ function createPluginRuntimeAliasFixture(params?: { srcBody?: string; distBody?:
   mkdirSafe(path.dirname(distFile));
   fs.writeFileSync(
     path.join(root, "package.json"),
-    JSON.stringify({ name: "openclaw", type: "module" }, null, 2),
+    JSON.stringify({ name: "mindcore", type: "module" }, null, 2),
     "utf-8",
   );
   fs.writeFileSync(
@@ -340,9 +340,9 @@ function createPluginRuntimeAliasFixture(params?: { srcBody?: string; distBody?:
 afterEach(() => {
   clearPluginLoaderCache();
   if (prevBundledDir === undefined) {
-    delete process.env.OPENCLAW_BUNDLED_PLUGINS_DIR;
+    delete process.env.MINDCORE_BUNDLED_PLUGINS_DIR;
   } else {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = prevBundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = prevBundledDir;
   }
 });
 
@@ -351,7 +351,7 @@ describe("bundle plugins", () => {
     useNoBundledPlugins();
     const workspaceDir = makeTempDir();
     const stateDir = makeTempDir();
-    const bundleRoot = path.join(workspaceDir, ".openclaw", "extensions", "sample-bundle");
+    const bundleRoot = path.join(workspaceDir, ".mindcore", "extensions", "sample-bundle");
     mkdirSafe(path.join(bundleRoot, ".codex-plugin"));
     mkdirSafe(path.join(bundleRoot, "skills"));
     fs.writeFileSync(
@@ -368,8 +368,8 @@ describe("bundle plugins", () => {
       "---\ndescription: fixture\n---\n",
     );
 
-    const registry = withEnv({ OPENCLAW_STATE_DIR: stateDir }, () =>
-      loadOpenClawPlugins({
+    const registry = withEnv({ MINDCORE_STATE_DIR: stateDir }, () =>
+      loadMindCorePlugins({
         workspaceDir,
         onlyPluginIds: ["sample-bundle"],
         config: {
@@ -396,7 +396,7 @@ describe("bundle plugins", () => {
     useNoBundledPlugins();
     const workspaceDir = makeTempDir();
     const stateDir = makeTempDir();
-    const bundleRoot = path.join(workspaceDir, ".openclaw", "extensions", "claude-skills");
+    const bundleRoot = path.join(workspaceDir, ".mindcore", "extensions", "claude-skills");
     mkdirSafe(path.join(bundleRoot, "commands"));
     fs.writeFileSync(
       path.join(bundleRoot, "commands", "review.md"),
@@ -404,8 +404,8 @@ describe("bundle plugins", () => {
     );
     fs.writeFileSync(path.join(bundleRoot, "settings.json"), '{"hideThinkingBlock":true}', "utf-8");
 
-    const registry = withEnv({ OPENCLAW_STATE_DIR: stateDir }, () =>
-      loadOpenClawPlugins({
+    const registry = withEnv({ MINDCORE_STATE_DIR: stateDir }, () =>
+      loadMindCorePlugins({
         workspaceDir,
         onlyPluginIds: ["claude-skills"],
         config: {
@@ -440,7 +440,7 @@ describe("bundle plugins", () => {
     useNoBundledPlugins();
     const workspaceDir = makeTempDir();
     const stateDir = makeTempDir();
-    const bundleRoot = path.join(workspaceDir, ".openclaw", "extensions", "cursor-skills");
+    const bundleRoot = path.join(workspaceDir, ".mindcore", "extensions", "cursor-skills");
     mkdirSafe(path.join(bundleRoot, ".cursor-plugin"));
     mkdirSafe(path.join(bundleRoot, ".cursor", "commands"));
     fs.writeFileSync(
@@ -455,8 +455,8 @@ describe("bundle plugins", () => {
       "---\ndescription: fixture\n---\n",
     );
 
-    const registry = withEnv({ OPENCLAW_STATE_DIR: stateDir }, () =>
-      loadOpenClawPlugins({
+    const registry = withEnv({ MINDCORE_STATE_DIR: stateDir }, () =>
+      loadMindCorePlugins({
         workspaceDir,
         onlyPluginIds: ["cursor-skills"],
         config: {
@@ -497,7 +497,7 @@ afterAll(() => {
   }
 });
 
-describe("loadOpenClawPlugins", () => {
+describe("loadMindCorePlugins", () => {
   it("disables bundled plugins by default", () => {
     const bundledDir = makeTempDir();
     writePlugin({
@@ -506,9 +506,9 @@ describe("loadOpenClawPlugins", () => {
       dir: bundledDir,
       filename: "bundled.cjs",
     });
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -524,7 +524,7 @@ describe("loadOpenClawPlugins", () => {
   it("loads bundled telegram plugin when enabled", () => {
     setupBundledTelegramPlugin();
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir: cachedBundledTelegramDir,
       config: {
@@ -543,7 +543,7 @@ describe("loadOpenClawPlugins", () => {
   it("loads bundled channel plugins when channels.<id>.enabled=true", () => {
     setupBundledTelegramPlugin();
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir: cachedBundledTelegramDir,
       config: {
@@ -564,7 +564,7 @@ describe("loadOpenClawPlugins", () => {
   it("still respects explicit disable via plugins.entries for bundled channels", () => {
     setupBundledTelegramPlugin();
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir: cachedBundledTelegramDir,
       config: {
@@ -589,7 +589,7 @@ describe("loadOpenClawPlugins", () => {
   it("preserves package.json metadata for bundled memory plugins", () => {
     const registry = loadBundledMemoryPluginRegistry({
       packageMeta: {
-        name: "@openclaw/memory-core",
+        name: "@mindcore/memory-core",
         version: "1.2.3",
         description: "Memory plugin package",
       },
@@ -604,7 +604,7 @@ describe("loadOpenClawPlugins", () => {
     expect(memory?.version).toBe("1.2.3");
   });
   it("loads plugins from config paths", () => {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
     const plugin = writePlugin({
       id: "allowed",
       filename: "allowed.cjs",
@@ -616,7 +616,7 @@ describe("loadOpenClawPlugins", () => {
 };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir: plugin.dir,
       config: {
@@ -647,7 +647,7 @@ describe("loadOpenClawPlugins", () => {
 module.exports = { id: "skipped", register() { throw new Error("skipped plugin should not load"); } };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -683,12 +683,12 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
       },
     };
 
-    const full = loadOpenClawPlugins(options);
-    const scoped = loadOpenClawPlugins({
+    const full = loadMindCorePlugins(options);
+    const scoped = loadMindCorePlugins({
       ...options,
       onlyPluginIds: ["allowed"],
     });
-    const scopedAgain = loadOpenClawPlugins({
+    const scopedAgain = loadMindCorePlugins({
       ...options,
       onlyPluginIds: ["allowed"],
     });
@@ -710,7 +710,7 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
     setActivePluginRegistry(previousRegistry, "existing-registry");
     resetGlobalHookRunner();
 
-    const scoped = loadOpenClawPlugins({
+    const scoped = loadMindCorePlugins({
       cache: false,
       activate: false,
       workspaceDir: plugin.dir,
@@ -730,16 +730,16 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
   });
 
   it("throws when activate:false is used without cache:false", () => {
-    expect(() => loadOpenClawPlugins({ activate: false })).toThrow(
+    expect(() => loadMindCorePlugins({ activate: false })).toThrow(
       "activate:false requires cache:false",
     );
-    expect(() => loadOpenClawPlugins({ activate: false, cache: true })).toThrow(
+    expect(() => loadMindCorePlugins({ activate: false, cache: true })).toThrow(
       "activate:false requires cache:false",
     );
   });
 
   it("re-initializes global hook runner when serving registry from cache", () => {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
     const plugin = writePlugin({
       id: "cache-hook-runner",
       filename: "cache-hook-runner.cjs",
@@ -756,13 +756,13 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
       },
     };
 
-    const first = loadOpenClawPlugins(options);
+    const first = loadMindCorePlugins(options);
     expect(getGlobalHookRunner()).not.toBeNull();
 
     resetGlobalHookRunner();
     expect(getGlobalHookRunner()).toBeNull();
 
-    const second = loadOpenClawPlugins(options);
+    const second = loadMindCorePlugins(options);
     expect(second).toBe(first);
     expect(getGlobalHookRunner()).not.toBeNull();
 
@@ -796,18 +796,18 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
       },
     };
 
-    const first = loadOpenClawPlugins({
+    const first = loadMindCorePlugins({
       ...options,
       env: {
         ...process.env,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: bundledA,
+        MINDCORE_BUNDLED_PLUGINS_DIR: bundledA,
       },
     });
-    const second = loadOpenClawPlugins({
+    const second = loadMindCorePlugins({
       ...options,
       env: {
         ...process.env,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: bundledB,
+        MINDCORE_BUNDLED_PLUGINS_DIR: bundledB,
       },
     });
 
@@ -852,24 +852,24 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
       },
     };
 
-    const first = loadOpenClawPlugins({
+    const first = loadMindCorePlugins({
       ...options,
       env: {
         ...process.env,
         HOME: homeA,
-        OPENCLAW_HOME: undefined,
-        OPENCLAW_STATE_DIR: stateDir,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: bundledDir,
+        MINDCORE_HOME: undefined,
+        MINDCORE_STATE_DIR: stateDir,
+        MINDCORE_BUNDLED_PLUGINS_DIR: bundledDir,
       },
     });
-    const second = loadOpenClawPlugins({
+    const second = loadMindCorePlugins({
       ...options,
       env: {
         ...process.env,
         HOME: homeB,
-        OPENCLAW_HOME: undefined,
-        OPENCLAW_STATE_DIR: stateDir,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: bundledDir,
+        MINDCORE_HOME: undefined,
+        MINDCORE_STATE_DIR: stateDir,
+        MINDCORE_BUNDLED_PLUGINS_DIR: bundledDir,
       },
     });
 
@@ -884,10 +884,10 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
 
   it("does not reuse cached registries when env-resolved install paths change", () => {
     useNoBundledPlugins();
-    const openclawHome = makeTempDir();
+    const mindcoreHome = makeTempDir();
     const ignoredHome = makeTempDir();
     const stateDir = makeTempDir();
-    const pluginDir = path.join(openclawHome, "plugins", "tracked-install-cache");
+    const pluginDir = path.join(mindcoreHome, "plugins", "tracked-install-cache");
     mkdirSafe(pluginDir);
     const plugin = writePlugin({
       id: "tracked-install-cache",
@@ -912,15 +912,15 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
       },
     };
 
-    const first = loadOpenClawPlugins({
+    const first = loadMindCorePlugins({
       ...options,
       env: {
         ...process.env,
-        OPENCLAW_HOME: openclawHome,
+        MINDCORE_HOME: mindcoreHome,
         HOME: ignoredHome,
-        OPENCLAW_STATE_DIR: stateDir,
+        MINDCORE_STATE_DIR: stateDir,
         CLAWDBOT_STATE_DIR: undefined,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
+        MINDCORE_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
       },
     });
     const secondHome = makeTempDir();
@@ -928,15 +928,15 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
       ...options,
       env: {
         ...process.env,
-        OPENCLAW_HOME: secondHome,
+        MINDCORE_HOME: secondHome,
         HOME: ignoredHome,
-        OPENCLAW_STATE_DIR: stateDir,
+        MINDCORE_STATE_DIR: stateDir,
         CLAWDBOT_STATE_DIR: undefined,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
+        MINDCORE_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
       },
     };
-    const second = loadOpenClawPlugins(secondOptions);
-    const third = loadOpenClawPlugins(secondOptions);
+    const second = loadMindCorePlugins(secondOptions);
+    const third = loadMindCorePlugins(secondOptions);
 
     expect(second).not.toBe(first);
     expect(third).toBe(second);
@@ -954,11 +954,11 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
     );
 
     const loadWithStateDir = (stateDir: string) =>
-      loadOpenClawPlugins({
+      loadMindCorePlugins({
         env: {
           ...process.env,
-          OPENCLAW_STATE_DIR: stateDir,
-          OPENCLAW_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
+          MINDCORE_STATE_DIR: stateDir,
+          MINDCORE_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
         },
         config: {
           plugins: {
@@ -994,12 +994,12 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
       body: `module.exports = { id: "tilde-bundled", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       env: {
         ...process.env,
         HOME: homeDir,
-        OPENCLAW_HOME: undefined,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: override,
+        MINDCORE_HOME: undefined,
+        MINDCORE_BUNDLED_PLUGINS_DIR: override,
       },
       config: {
         plugins: {
@@ -1016,34 +1016,34 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
     ).toBe(fs.realpathSync(plugin.file));
   });
 
-  it("prefers OPENCLAW_HOME over HOME for env-expanded load paths", () => {
+  it("prefers MINDCORE_HOME over HOME for env-expanded load paths", () => {
     const ignoredHome = makeTempDir();
-    const openclawHome = makeTempDir();
+    const mindcoreHome = makeTempDir();
     const stateDir = makeTempDir();
     const bundledDir = makeTempDir();
     const plugin = writePlugin({
-      id: "openclaw-home-demo",
-      dir: path.join(openclawHome, "plugins", "openclaw-home-demo"),
+      id: "mindcore-home-demo",
+      dir: path.join(mindcoreHome, "plugins", "mindcore-home-demo"),
       filename: "index.cjs",
-      body: `module.exports = { id: "openclaw-home-demo", register() {} };`,
+      body: `module.exports = { id: "mindcore-home-demo", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       env: {
         ...process.env,
         HOME: ignoredHome,
-        OPENCLAW_HOME: openclawHome,
-        OPENCLAW_STATE_DIR: stateDir,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: bundledDir,
+        MINDCORE_HOME: mindcoreHome,
+        MINDCORE_STATE_DIR: stateDir,
+        MINDCORE_BUNDLED_PLUGINS_DIR: bundledDir,
       },
       config: {
         plugins: {
-          allow: ["openclaw-home-demo"],
+          allow: ["mindcore-home-demo"],
           entries: {
-            "openclaw-home-demo": { enabled: true },
+            "mindcore-home-demo": { enabled: true },
           },
           load: {
-            paths: ["~/plugins/openclaw-home-demo"],
+            paths: ["~/plugins/mindcore-home-demo"],
           },
         },
       },
@@ -1051,7 +1051,7 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
 
     expect(
       fs.realpathSync(
-        registry.plugins.find((entry) => entry.id === "openclaw-home-demo")?.source ?? "",
+        registry.plugins.find((entry) => entry.id === "mindcore-home-demo")?.source ?? "",
       ),
     ).toBe(fs.realpathSync(plugin.file));
   });
@@ -1302,7 +1302,7 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
 } };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -1342,7 +1342,7 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
 } };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -1409,7 +1409,7 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
 } };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -1475,7 +1475,7 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
 } };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -1652,7 +1652,7 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
 } };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -1725,13 +1725,13 @@ module.exports = { id: "skipped", register() { throw new Error("skipped plugin s
   });
 
   it("respects explicit disable in config", () => {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
     const plugin = writePlugin({
       id: "config-disable",
       body: `module.exports = { id: "config-disable", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -1779,7 +1779,7 @@ module.exports = {
 };`,
     });
     fs.writeFileSync(
-      path.join(plugin.dir, "openclaw.plugin.json"),
+      path.join(plugin.dir, "mindcore.plugin.json"),
       JSON.stringify(
         {
           id: "lazy-channel",
@@ -1801,7 +1801,7 @@ module.exports = {
       },
     };
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config,
     });
@@ -1810,7 +1810,7 @@ module.exports = {
     expect(registry.channelSetups).toHaveLength(0);
     expect(registry.plugins.find((entry) => entry.id === "lazy-channel")?.status).toBe("disabled");
 
-    const setupRegistry = loadOpenClawPlugins({
+    const setupRegistry = loadMindCorePlugins({
       cache: false,
       config,
       includeSetupOnlyChannelPlugins: true,
@@ -1833,8 +1833,8 @@ module.exports = {
       path.join(pluginDir, "package.json"),
       JSON.stringify(
         {
-          name: "@openclaw/setup-entry-test",
-          openclaw: {
+          name: "@mindcore/setup-entry-test",
+          mindcore: {
             extensions: ["./index.cjs"],
             setupEntry: "./setup-entry.cjs",
           },
@@ -1845,7 +1845,7 @@ module.exports = {
       "utf-8",
     );
     fs.writeFileSync(
-      path.join(pluginDir, "openclaw.plugin.json"),
+      path.join(pluginDir, "mindcore.plugin.json"),
       JSON.stringify(
         {
           id: "setup-entry-test",
@@ -1909,7 +1909,7 @@ module.exports = {
       "utf-8",
     );
 
-    const setupRegistry = loadOpenClawPlugins({
+    const setupRegistry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -1938,8 +1938,8 @@ module.exports = {
       path.join(pluginDir, "package.json"),
       JSON.stringify(
         {
-          name: "@openclaw/setup-runtime-test",
-          openclaw: {
+          name: "@mindcore/setup-runtime-test",
+          mindcore: {
             extensions: ["./index.cjs"],
             setupEntry: "./setup-entry.cjs",
           },
@@ -1950,7 +1950,7 @@ module.exports = {
       "utf-8",
     );
     fs.writeFileSync(
-      path.join(pluginDir, "openclaw.plugin.json"),
+      path.join(pluginDir, "mindcore.plugin.json"),
       JSON.stringify(
         {
           id: "setup-runtime-test",
@@ -2014,7 +2014,7 @@ module.exports = {
       "utf-8",
     );
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2039,8 +2039,8 @@ module.exports = {
       path.join(pluginDir, "package.json"),
       JSON.stringify(
         {
-          name: "@openclaw/setup-runtime-preferred-test",
-          openclaw: {
+          name: "@mindcore/setup-runtime-preferred-test",
+          mindcore: {
             extensions: ["./index.cjs"],
             setupEntry: "./setup-entry.cjs",
             startup: {
@@ -2054,7 +2054,7 @@ module.exports = {
       "utf-8",
     );
     fs.writeFileSync(
-      path.join(pluginDir, "openclaw.plugin.json"),
+      path.join(pluginDir, "mindcore.plugin.json"),
       JSON.stringify(
         {
           id: "setup-runtime-preferred-test",
@@ -2118,7 +2118,7 @@ module.exports = {
       "utf-8",
     );
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       preferSetupRuntimeForChannelPlugins: true,
       config: {
@@ -2149,8 +2149,8 @@ module.exports = {
       path.join(pluginDir, "package.json"),
       JSON.stringify(
         {
-          name: "@openclaw/setup-runtime-not-preferred-test",
-          openclaw: {
+          name: "@mindcore/setup-runtime-not-preferred-test",
+          mindcore: {
             extensions: ["./index.cjs"],
             setupEntry: "./setup-entry.cjs",
           },
@@ -2161,7 +2161,7 @@ module.exports = {
       "utf-8",
     );
     fs.writeFileSync(
-      path.join(pluginDir, "openclaw.plugin.json"),
+      path.join(pluginDir, "mindcore.plugin.json"),
       JSON.stringify(
         {
           id: "setup-runtime-not-preferred-test",
@@ -2225,7 +2225,7 @@ module.exports = {
       "utf-8",
     );
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       preferSetupRuntimeForChannelPlugins: true,
       config: {
@@ -2364,7 +2364,7 @@ module.exports = {
   });
 
   it("enforces memory slot selection", () => {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
     const memoryA = writePlugin({
       id: "memory-a",
       body: `module.exports = { id: "memory-a", kind: "memory", register() {} };`,
@@ -2374,7 +2374,7 @@ module.exports = {
       body: `module.exports = { id: "memory-b", kind: "memory", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2409,7 +2409,7 @@ module.exports = {
       body: `module.exports = { id: "memory-b", kind: "memory", register() {} };`,
     });
     fs.writeFileSync(
-      path.join(memoryADir, "openclaw.plugin.json"),
+      path.join(memoryADir, "mindcore.plugin.json"),
       JSON.stringify(
         {
           id: "memory-a",
@@ -2422,7 +2422,7 @@ module.exports = {
       "utf-8",
     );
     fs.writeFileSync(
-      path.join(memoryBDir, "openclaw.plugin.json"),
+      path.join(memoryBDir, "mindcore.plugin.json"),
       JSON.stringify(
         {
           id: "memory-b",
@@ -2434,9 +2434,9 @@ module.exports = {
       ),
       "utf-8",
     );
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2458,13 +2458,13 @@ module.exports = {
   });
 
   it("disables memory plugins when slot is none", () => {
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = "/nonexistent/bundled/plugins";
     const memory = writePlugin({
       id: "memory-off",
       body: `module.exports = { id: "memory-off", kind: "memory", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2486,14 +2486,14 @@ module.exports = {
       dir: bundledDir,
       filename: "shadow.cjs",
     });
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
 
     const override = writePlugin({
       id: "shadow",
       body: `module.exports = { id: "shadow", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2520,10 +2520,10 @@ module.exports = {
       dir: bundledDir,
       filename: "index.cjs",
     });
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
 
     const stateDir = makeTempDir();
-    withEnv({ OPENCLAW_STATE_DIR: stateDir, CLAWDBOT_STATE_DIR: undefined }, () => {
+    withEnv({ MINDCORE_STATE_DIR: stateDir, CLAWDBOT_STATE_DIR: undefined }, () => {
       const globalDir = path.join(stateDir, "extensions", "feishu");
       mkdirSafe(globalDir);
       writePlugin({
@@ -2533,7 +2533,7 @@ module.exports = {
         filename: "index.cjs",
       });
 
-      const registry = loadOpenClawPlugins({
+      const registry = loadMindCorePlugins({
         cache: false,
         config: {
           plugins: {
@@ -2562,10 +2562,10 @@ module.exports = {
       dir: bundledDir,
       filename: "index.cjs",
     });
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
 
     const stateDir = makeTempDir();
-    withEnv({ OPENCLAW_STATE_DIR: stateDir, CLAWDBOT_STATE_DIR: undefined }, () => {
+    withEnv({ MINDCORE_STATE_DIR: stateDir, CLAWDBOT_STATE_DIR: undefined }, () => {
       const globalDir = path.join(stateDir, "extensions", "zalouser");
       mkdirSafe(globalDir);
       writePlugin({
@@ -2575,7 +2575,7 @@ module.exports = {
         filename: "index.cjs",
       });
 
-      const registry = loadOpenClawPlugins({
+      const registry = loadMindCorePlugins({
         cache: false,
         config: {
           plugins: {
@@ -2609,7 +2609,7 @@ module.exports = {
       body: `module.exports = { id: "warn-open-allow", register() {} };`,
     });
     const warnings: string[] = [];
-    loadOpenClawPlugins({
+    loadMindCorePlugins({
       cache: false,
       logger: createWarningLogger(warnings),
       config: {
@@ -2641,8 +2641,8 @@ module.exports = {
       },
     };
 
-    loadOpenClawPlugins(options);
-    loadOpenClawPlugins(options);
+    loadMindCorePlugins(options);
+    loadMindCorePlugins(options);
 
     expect(warnings.filter((msg) => msg.includes("plugins.allow is empty"))).toHaveLength(1);
   });
@@ -2650,7 +2650,7 @@ module.exports = {
   it("does not auto-load workspace-discovered plugins unless explicitly trusted", () => {
     useNoBundledPlugins();
     const workspaceDir = makeTempDir();
-    const workspaceExtDir = path.join(workspaceDir, ".openclaw", "extensions", "workspace-helper");
+    const workspaceExtDir = path.join(workspaceDir, ".mindcore", "extensions", "workspace-helper");
     mkdirSafe(workspaceExtDir);
     writePlugin({
       id: "workspace-helper",
@@ -2659,7 +2659,7 @@ module.exports = {
       filename: "index.cjs",
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir,
       config: {
@@ -2678,7 +2678,7 @@ module.exports = {
   it("loads workspace-discovered plugins when plugins.allow explicitly trusts them", () => {
     useNoBundledPlugins();
     const workspaceDir = makeTempDir();
-    const workspaceExtDir = path.join(workspaceDir, ".openclaw", "extensions", "workspace-helper");
+    const workspaceExtDir = path.join(workspaceDir, ".mindcore", "extensions", "workspace-helper");
     mkdirSafe(workspaceExtDir);
     writePlugin({
       id: "workspace-helper",
@@ -2687,7 +2687,7 @@ module.exports = {
       filename: "index.cjs",
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir,
       config: {
@@ -2716,7 +2716,7 @@ module.exports = {
       filename: "unscoped.cjs",
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2741,10 +2741,10 @@ module.exports = {
       dir: bundledDir,
       filename: "index.cjs",
     });
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
 
     const workspaceDir = makeTempDir();
-    const workspaceExtDir = path.join(workspaceDir, ".openclaw", "extensions", "shadowed");
+    const workspaceExtDir = path.join(workspaceDir, ".mindcore", "extensions", "shadowed");
     mkdirSafe(workspaceExtDir);
     writePlugin({
       id: "shadowed",
@@ -2753,7 +2753,7 @@ module.exports = {
       filename: "index.cjs",
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir,
       config: {
@@ -2778,7 +2778,7 @@ module.exports = {
   it("warns when loaded non-bundled plugin has no install/load-path provenance", () => {
     useNoBundledPlugins();
     const stateDir = makeTempDir();
-    withEnv({ OPENCLAW_STATE_DIR: stateDir, CLAWDBOT_STATE_DIR: undefined }, () => {
+    withEnv({ MINDCORE_STATE_DIR: stateDir, CLAWDBOT_STATE_DIR: undefined }, () => {
       const globalDir = path.join(stateDir, "extensions", "rogue");
       mkdirSafe(globalDir);
       writePlugin({
@@ -2789,7 +2789,7 @@ module.exports = {
       });
 
       const warnings: string[] = [];
-      const registry = loadOpenClawPlugins({
+      const registry = loadMindCorePlugins({
         cache: false,
         logger: createWarningLogger(warnings),
         config: {
@@ -2812,10 +2812,10 @@ module.exports = {
 
   it("does not warn about missing provenance for env-resolved load paths", () => {
     useNoBundledPlugins();
-    const openclawHome = makeTempDir();
+    const mindcoreHome = makeTempDir();
     const ignoredHome = makeTempDir();
     const stateDir = makeTempDir();
-    const pluginDir = path.join(openclawHome, "plugins", "tracked-load-path");
+    const pluginDir = path.join(mindcoreHome, "plugins", "tracked-load-path");
     mkdirSafe(pluginDir);
     const plugin = writePlugin({
       id: "tracked-load-path",
@@ -2825,16 +2825,16 @@ module.exports = {
     });
 
     const warnings: string[] = [];
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       logger: createWarningLogger(warnings),
       env: {
         ...process.env,
-        OPENCLAW_HOME: openclawHome,
+        MINDCORE_HOME: mindcoreHome,
         HOME: ignoredHome,
-        OPENCLAW_STATE_DIR: stateDir,
+        MINDCORE_STATE_DIR: stateDir,
         CLAWDBOT_STATE_DIR: undefined,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
+        MINDCORE_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
       },
       config: {
         plugins: {
@@ -2854,10 +2854,10 @@ module.exports = {
 
   it("does not warn about missing provenance for env-resolved install paths", () => {
     useNoBundledPlugins();
-    const openclawHome = makeTempDir();
+    const mindcoreHome = makeTempDir();
     const ignoredHome = makeTempDir();
     const stateDir = makeTempDir();
-    const pluginDir = path.join(openclawHome, "plugins", "tracked-install-path");
+    const pluginDir = path.join(mindcoreHome, "plugins", "tracked-install-path");
     mkdirSafe(pluginDir);
     const plugin = writePlugin({
       id: "tracked-install-path",
@@ -2867,16 +2867,16 @@ module.exports = {
     });
 
     const warnings: string[] = [];
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       logger: createWarningLogger(warnings),
       env: {
         ...process.env,
-        OPENCLAW_HOME: openclawHome,
+        MINDCORE_HOME: mindcoreHome,
         HOME: ignoredHome,
-        OPENCLAW_STATE_DIR: stateDir,
+        MINDCORE_STATE_DIR: stateDir,
         CLAWDBOT_STATE_DIR: undefined,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
+        MINDCORE_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
       },
       config: {
         plugins: {
@@ -2914,7 +2914,7 @@ module.exports = {
       return;
     }
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2948,7 +2948,7 @@ module.exports = {
       throw err;
     }
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadMindCorePlugins({
       cache: false,
       config: {
         plugins: {
@@ -2994,8 +2994,8 @@ module.exports = {
       throw err;
     }
 
-    process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
-    const registry = loadOpenClawPlugins({
+    process.env.MINDCORE_BUNDLED_PLUGINS_DIR = bundledDir;
+    const registry = loadMindCorePlugins({
       cache: false,
       workspaceDir: bundledDir,
       config: {
@@ -3036,7 +3036,7 @@ module.exports = {
 } };`,
     });
 
-    const registry = withEnv({ OPENCLAW_STATE_DIR: stateDir }, () =>
+    const registry = withEnv({ MINDCORE_STATE_DIR: stateDir }, () =>
       loadRegistryFromSinglePlugin({
         plugin,
         pluginConfig: {
@@ -3059,7 +3059,7 @@ module.exports = {
       filename: "legacy-root-import.cjs",
       body: `module.exports = {
   id: "legacy-root-import",
-  configSchema: (require("openclaw/plugin-sdk").emptyPluginConfigSchema)(),
+  configSchema: (require("mindcore/plugin-sdk").emptyPluginConfigSchema)(),
   register() {},
 };`,
     });
@@ -3068,8 +3068,8 @@ module.exports = {
       path.join(process.cwd(), "src", "plugins", "loader.ts"),
     ).href;
     const script = `
-      import { loadOpenClawPlugins } from ${JSON.stringify(loaderModuleUrl)};
-      const registry = loadOpenClawPlugins({
+      import { loadMindCorePlugins } from ${JSON.stringify(loaderModuleUrl)};
+      const registry = loadMindCorePlugins({
         cache: false,
         workspaceDir: ${JSON.stringify(plugin.dir)},
         config: {
@@ -3090,8 +3090,8 @@ module.exports = {
       cwd: process.cwd(),
       env: {
         ...process.env,
-        OPENCLAW_HOME: undefined,
-        OPENCLAW_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
+        MINDCORE_HOME: undefined,
+        MINDCORE_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
       },
       encoding: "utf-8",
       stdio: "pipe",
@@ -3232,8 +3232,8 @@ module.exports = {
       __testing.resolvePluginSdkAliasFile({
         srcFile: "index.ts",
         distFile: "index.js",
-        modulePath: "/tmp/tsx-cache/openclaw-loader.js",
-        argv1: path.join(root, "openclaw.mjs"),
+        modulePath: "/tmp/tsx-cache/mindcore-loader.js",
+        argv1: path.join(root, "mindcore.mjs"),
       }),
     );
     expect(resolved).toBe(srcFile);
@@ -3244,8 +3244,8 @@ module.exports = {
 
     const resolved = withEnv({ NODE_ENV: undefined }, () =>
       __testing.resolveExtensionApiAlias({
-        modulePath: "/tmp/tsx-cache/openclaw-loader.js",
-        argv1: path.join(root, "openclaw.mjs"),
+        modulePath: "/tmp/tsx-cache/mindcore-loader.js",
+        argv1: path.join(root, "mindcore.mjs"),
       }),
     );
     expect(resolved).toBe(srcFile);
@@ -3256,8 +3256,8 @@ module.exports = {
 
     const resolved = withEnv({ NODE_ENV: undefined }, () =>
       __testing.resolvePluginRuntimeModulePath({
-        modulePath: "/tmp/tsx-cache/openclaw-loader.js",
-        argv1: path.join(root, "openclaw.mjs"),
+        modulePath: "/tmp/tsx-cache/mindcore-loader.js",
+        argv1: path.join(root, "mindcore.mjs"),
       }),
     );
     expect(resolved).toBe(srcFile);

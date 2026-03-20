@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/mistral-provider",
+  "name": "@mindcore/mistral-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Mistral provider plugin",
+  "description": "MindCore Mistral provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

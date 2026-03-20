@@ -1,4 +1,4 @@
-import type { OpenClawConfig } from "../../../src/config/config.js";
+import type { MindCoreConfig } from "../../../src/config/config.js";
 import { readConfigFileSnapshotForWrite, writeConfigFile } from "../../../src/config/config.js";
 import { loadCronStore, resolveCronStorePath, saveCronStore } from "../../../src/cron/store.js";
 import { createSubsystemLogger } from "../../../src/logging/subsystem.js";
@@ -91,7 +91,7 @@ function rewriteTargetIfMatch(params: {
 }
 
 function replaceTelegramDefaultToTargets(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   matchKey: string;
   resolvedTarget: string;
 }): boolean {
@@ -130,7 +130,7 @@ function replaceTelegramDefaultToTargets(params: {
 }
 
 export async function maybePersistResolvedTelegramTarget(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   rawTarget: string;
   resolvedChatId: string;
   verbose?: boolean;

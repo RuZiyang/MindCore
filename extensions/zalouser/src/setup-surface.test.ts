@@ -1,4 +1,4 @@
-import type { OpenClawConfig, WizardPrompter } from "openclaw/plugin-sdk/zalouser";
+import type { MindCoreConfig, WizardPrompter } from "mindcore/plugin-sdk/zalouser";
 import { describe, expect, it, vi } from "vitest";
 import { buildChannelSetupWizardAdapterFromSetupWizard } from "../../../src/channels/plugins/setup-wizard.js";
 import { createRuntimeEnv } from "../../test-utils/runtime-env.js";
@@ -71,7 +71,7 @@ describe("zalouser setup wizard", () => {
     });
 
     const result = await zalouserConfigureAdapter.configure({
-      cfg: {} as OpenClawConfig,
+      cfg: {} as MindCoreConfig,
       runtime,
       prompter,
       options: {},

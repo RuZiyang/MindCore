@@ -1,4 +1,4 @@
-import { emptyPluginConfigSchema, type OpenClawPluginApi } from "openclaw/plugin-sdk/core";
+import { emptyPluginConfigSchema, type MindCorePluginApi } from "mindcore/plugin-sdk/core";
 import { applyMistralConfig, MISTRAL_DEFAULT_MODEL_REF } from "../../src/commands/onboard-auth.js";
 import { createProviderApiKeyAuthMethod } from "../../src/plugins/provider-api-key-auth.js";
 
@@ -9,7 +9,7 @@ const mistralPlugin = {
   name: "Mistral Provider",
   description: "Bundled Mistral provider plugin",
   configSchema: emptyPluginConfigSchema(),
-  register(api: OpenClawPluginApi) {
+  register(api: MindCorePluginApi) {
     api.registerProvider({
       id: PROVIDER_ID,
       label: "Mistral",

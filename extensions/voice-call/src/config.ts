@@ -3,7 +3,7 @@ import {
   TtsConfigSchema,
   TtsModeSchema,
   TtsProviderSchema,
-} from "openclaw/plugin-sdk/voice-call";
+} from "mindcore/plugin-sdk/voice-call";
 import { z } from "zod";
 import { deepMergeDefined } from "./deep-merge.js";
 

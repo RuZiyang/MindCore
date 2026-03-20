@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/zai-provider",
+  "name": "@mindcore/zai-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Z.AI provider plugin",
+  "description": "MindCore Z.AI provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

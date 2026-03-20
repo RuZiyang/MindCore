@@ -1,7 +1,7 @@
-import type { OpenClawConfig } from "../config/config.js";
+import type { MindCoreConfig } from "../config/config.js";
 
 export function applyAuthProfileConfig(
-  cfg: OpenClawConfig,
+  cfg: MindCoreConfig,
   params: {
     profileId: string;
     provider: string;
@@ -9,7 +9,7 @@ export function applyAuthProfileConfig(
     email?: string;
     preferProfileFirst?: boolean;
   },
-): OpenClawConfig {
+): MindCoreConfig {
   const normalizedProvider = params.provider.toLowerCase();
   const profiles = {
     ...cfg.auth?.profiles,

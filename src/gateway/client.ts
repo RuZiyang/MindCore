@@ -162,6 +162,8 @@ export class GatewayClient {
         : 30_000;
   }
 
+  private connectTimeoutHandle: NodeJS.Timeout | null = null;
+
   start() {
     if (this.closed) {
       return;
@@ -172,7 +174,7 @@ export class GatewayClient {
       return;
     }
 
-    const allowPrivateWs = process.env.OPENCLAW_ALLOW_INSECURE_PRIVATE_WS === "1";
+    const allowPrivateWs = process.env.MINDCORE_ALLOW_INSECURE_PRIVATE_WS === "1";
     // Security check: block ALL plaintext ws:// to non-loopback addresses (CWE-319, CVSS 9.8)
     // This protects both credentials AND chat/conversation data from MITM attacks.
     // Device tokens may be loaded later in sendConnect(), so we block regardless of hasCredentials.
@@ -191,15 +193,28 @@ export class GatewayClient {
           "(ssh -N -L 18789:127.0.0.1:18789 user@gateway-host), or use Tailscale Serve/Funnel. " +
           (allowPrivateWs
             ? ""
-            : "Break-glass (trusted private networks only): set OPENCLAW_ALLOW_INSECURE_PRIVATE_WS=1. ") +
-          "Run `openclaw doctor --fix` for guidance.",
+            : "Break-glass (trusted private networks only): set MINDCORE_ALLOW_INSECURE_PRIVATE_WS=1. ") +
+          "Run `mindcore doctor --fix` for guidance.",
       );
       this.opts.onConnectError?.(error);
       return;
     }
+
+    // Set up a connection timeout to prevent hanging
+    const connectTimeoutMs = Math.min(this.opts.connectDelayMs ?? 5000, 2000);
+    this.connectTimeoutHandle = setTimeout(() => {
+      if (this.ws) {
+        this.ws.close(1006, "Connection timeout");
+        this.ws = null;
+      }
+      this.opts.onConnectError?.(new Error(`Connection timeout after ${connectTimeoutMs}ms`));
+    }, connectTimeoutMs);
+
     // Allow node screen snapshots and other large responses.
+    // Set handshakeTimeout to prevent hanging when gateway is unreachable
     const wsOptions: ClientOptions = {
       maxPayload: 25 * 1024 * 1024,
+      handshakeTimeout: connectTimeoutMs,
     };
     if (url.startsWith("wss://") && this.opts.tlsFingerprint) {
       wsOptions.rejectUnauthorized = false;
@@ -229,6 +244,11 @@ export class GatewayClient {
     this.ws = ws;
 
     ws.on("open", () => {
+      // Clear the connection timeout since we're connected
+      if (this.connectTimeoutHandle) {
+        clearTimeout(this.connectTimeoutHandle);
+        this.connectTimeoutHandle = null;
+      }
       if (url.startsWith("wss://") && this.opts.tlsFingerprint) {
         const tlsError = this.validateTlsFingerprint();
         if (tlsError) {
@@ -241,6 +261,11 @@ export class GatewayClient {
     });
     ws.on("message", (data) => this.handleMessage(rawDataToString(data)));
     ws.on("close", (code, reason) => {
+      // Clear the connection timeout since the connection is closed
+      if (this.connectTimeoutHandle) {
+        clearTimeout(this.connectTimeoutHandle);
+        this.connectTimeoutHandle = null;
+      }
       const reasonText = rawDataToString(reason);
       const connectErrorDetailCode = this.pendingConnectErrorDetailCode;
       this.pendingConnectErrorDetailCode = null;

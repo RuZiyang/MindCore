@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/perplexity-plugin",
+  "name": "@mindcore/perplexity-plugin",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Perplexity plugin",
+  "description": "MindCore Perplexity plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

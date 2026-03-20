@@ -42,15 +42,15 @@ function setControlUiBasePath(value: string | undefined) {
       "window",
       value == null
         ? ({} as Window & typeof globalThis)
-        : ({ __OPENCLAW_CONTROL_UI_BASE_PATH__: value } as Window & typeof globalThis),
+        : ({ __MINDCORE_CONTROL_UI_BASE_PATH__: value } as Window & typeof globalThis),
     );
     return;
   }
   if (value == null) {
-    delete window.__OPENCLAW_CONTROL_UI_BASE_PATH__;
+    delete window.__MINDCORE_CONTROL_UI_BASE_PATH__;
     return;
   }
-  Object.defineProperty(window, "__OPENCLAW_CONTROL_UI_BASE_PATH__", {
+  Object.defineProperty(window, "__MINDCORE_CONTROL_UI_BASE_PATH__", {
     value,
     writable: true,
     configurable: true,
@@ -85,21 +85,21 @@ describe("loadSettings default gateway URL derivation", () => {
       host: "gateway.example:8443",
       pathname: "/ignored/path",
     });
-    setControlUiBasePath(" /openclaw/ ");
+    setControlUiBasePath(" /mindcore/ ");
 
     const { loadSettings } = await import("./storage.ts");
-    expect(loadSettings().gatewayUrl).toBe(expectedGatewayUrl("/openclaw"));
+    expect(loadSettings().gatewayUrl).toBe(expectedGatewayUrl("/mindcore"));
   });
 
   it("infers base path from nested pathname when configured base path is not set", async () => {
     setTestLocation({
       protocol: "http:",
       host: "gateway.example:18789",
-      pathname: "/apps/openclaw/chat",
+      pathname: "/apps/mindcore/chat",
     });
 
     const { loadSettings } = await import("./storage.ts");
-    expect(loadSettings().gatewayUrl).toBe(expectedGatewayUrl("/apps/openclaw"));
+    expect(loadSettings().gatewayUrl).toBe(expectedGatewayUrl("/apps/mindcore"));
   });
 
   it("ignores and scrubs legacy persisted tokens", async () => {
@@ -108,11 +108,11 @@ describe("loadSettings default gateway URL derivation", () => {
       host: "gateway.example:8443",
       pathname: "/",
     });
-    sessionStorage.setItem("openclaw.control.token.v1", "legacy-session-token");
+    sessionStorage.setItem("mindcore.control.token.v1", "legacy-session-token");
     localStorage.setItem(
-      "openclaw.control.settings.v1",
+      "mindcore.control.settings.v1",
       JSON.stringify({
-        gatewayUrl: "wss://gateway.example:8443/openclaw",
+        gatewayUrl: "wss://gateway.example:8443/mindcore",
         token: "persisted-token",
         sessionKey: "agent",
       }),
@@ -120,12 +120,12 @@ describe("loadSettings default gateway URL derivation", () => {
 
     const { loadSettings } = await import("./storage.ts");
     expect(loadSettings()).toMatchObject({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "",
       sessionKey: "agent",
     });
-    expect(JSON.parse(localStorage.getItem("openclaw.control.settings.v1") ?? "{}")).toEqual({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+    expect(JSON.parse(localStorage.getItem("mindcore.control.settings.v1") ?? "{}")).toEqual({
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       theme: "claw",
       themeMode: "system",
       chatFocusMode: false,
@@ -136,7 +136,7 @@ describe("loadSettings default gateway URL derivation", () => {
       navWidth: 220,
       navGroupsCollapsed: {},
       sessionsByGateway: {
-        "wss://gateway.example:8443/openclaw": {
+        "wss://gateway.example:8443/mindcore": {
           sessionKey: "agent",
           lastActiveSessionKey: "agent",
         },
@@ -154,7 +154,7 @@ describe("loadSettings default gateway URL derivation", () => {
 
     const { loadSettings, saveSettings } = await import("./storage.ts");
     saveSettings({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "session-token",
       sessionKey: "main",
       lastActiveSessionKey: "main",
@@ -170,7 +170,7 @@ describe("loadSettings default gateway URL derivation", () => {
     });
 
     expect(loadSettings()).toMatchObject({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "session-token",
     });
   });
@@ -184,7 +184,7 @@ describe("loadSettings default gateway URL derivation", () => {
 
     const { loadSettings, saveSettings } = await import("./storage.ts");
     saveSettings({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "gateway-a-token",
       sessionKey: "main",
       lastActiveSessionKey: "main",
@@ -200,9 +200,9 @@ describe("loadSettings default gateway URL derivation", () => {
     });
 
     localStorage.setItem(
-      "openclaw.control.settings.v1",
+      "mindcore.control.settings.v1",
       JSON.stringify({
-        gatewayUrl: "wss://other-gateway.example:8443/openclaw",
+        gatewayUrl: "wss://other-gateway.example:8443/mindcore",
         sessionKey: "main",
         lastActiveSessionKey: "main",
         theme: "claw",
@@ -218,7 +218,7 @@ describe("loadSettings default gateway URL derivation", () => {
     );
 
     expect(loadSettings()).toMatchObject({
-      gatewayUrl: "wss://other-gateway.example:8443/openclaw",
+      gatewayUrl: "wss://other-gateway.example:8443/mindcore",
       token: "",
     });
   });
@@ -232,7 +232,7 @@ describe("loadSettings default gateway URL derivation", () => {
 
     const { loadSettings, saveSettings } = await import("./storage.ts");
     saveSettings({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "memory-only-token",
       sessionKey: "main",
       lastActiveSessionKey: "main",
@@ -247,12 +247,12 @@ describe("loadSettings default gateway URL derivation", () => {
       navGroupsCollapsed: {},
     });
     expect(loadSettings()).toMatchObject({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "memory-only-token",
     });
 
-    expect(JSON.parse(localStorage.getItem("openclaw.control.settings.v1") ?? "{}")).toEqual({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+    expect(JSON.parse(localStorage.getItem("mindcore.control.settings.v1") ?? "{}")).toEqual({
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       theme: "claw",
       themeMode: "system",
       chatFocusMode: false,
@@ -263,7 +263,7 @@ describe("loadSettings default gateway URL derivation", () => {
       navWidth: 220,
       navGroupsCollapsed: {},
       sessionsByGateway: {
-        "wss://gateway.example:8443/openclaw": {
+        "wss://gateway.example:8443/mindcore": {
           sessionKey: "main",
           lastActiveSessionKey: "main",
         },
@@ -281,7 +281,7 @@ describe("loadSettings default gateway URL derivation", () => {
 
     const { loadSettings, saveSettings } = await import("./storage.ts");
     saveSettings({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "stale-token",
       sessionKey: "main",
       lastActiveSessionKey: "main",
@@ -296,7 +296,7 @@ describe("loadSettings default gateway URL derivation", () => {
       navGroupsCollapsed: {},
     });
     saveSettings({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "",
       sessionKey: "main",
       lastActiveSessionKey: "main",
@@ -324,7 +324,7 @@ describe("loadSettings default gateway URL derivation", () => {
 
     const { saveSettings } = await import("./storage.ts");
     saveSettings({
-      gatewayUrl: "wss://gateway.example:8443/openclaw",
+      gatewayUrl: "wss://gateway.example:8443/mindcore",
       token: "",
       sessionKey: "main",
       lastActiveSessionKey: "main",
@@ -339,7 +339,7 @@ describe("loadSettings default gateway URL derivation", () => {
       navGroupsCollapsed: {},
     });
 
-    expect(JSON.parse(localStorage.getItem("openclaw.control.settings.v1") ?? "{}")).toMatchObject({
+    expect(JSON.parse(localStorage.getItem("mindcore.control.settings.v1") ?? "{}")).toMatchObject({
       theme: "dash",
       themeMode: "light",
       navWidth: 320,
@@ -356,7 +356,7 @@ describe("loadSettings default gateway URL derivation", () => {
     const { loadSettings, saveSettings } = await import("./storage.ts");
 
     saveSettings({
-      gatewayUrl: "wss://gateway-a.example:8443/openclaw",
+      gatewayUrl: "wss://gateway-a.example:8443/mindcore",
       token: "",
       sessionKey: "agent:test_old:main",
       lastActiveSessionKey: "agent:test_old:main",
@@ -372,7 +372,7 @@ describe("loadSettings default gateway URL derivation", () => {
     });
 
     saveSettings({
-      gatewayUrl: "wss://gateway-b.example:8443/openclaw",
+      gatewayUrl: "wss://gateway-b.example:8443/mindcore",
       token: "",
       sessionKey: "agent:test_new:main",
       lastActiveSessionKey: "agent:test_new:main",
@@ -388,29 +388,29 @@ describe("loadSettings default gateway URL derivation", () => {
     });
 
     localStorage.setItem(
-      "openclaw.control.settings.v1",
+      "mindcore.control.settings.v1",
       JSON.stringify({
-        ...JSON.parse(localStorage.getItem("openclaw.control.settings.v1") ?? "{}"),
-        gatewayUrl: "wss://gateway-a.example:8443/openclaw",
+        ...JSON.parse(localStorage.getItem("mindcore.control.settings.v1") ?? "{}"),
+        gatewayUrl: "wss://gateway-a.example:8443/mindcore",
       }),
     );
 
     expect(loadSettings()).toMatchObject({
-      gatewayUrl: "wss://gateway-a.example:8443/openclaw",
+      gatewayUrl: "wss://gateway-a.example:8443/mindcore",
       sessionKey: "agent:test_old:main",
       lastActiveSessionKey: "agent:test_old:main",
     });
 
     localStorage.setItem(
-      "openclaw.control.settings.v1",
+      "mindcore.control.settings.v1",
       JSON.stringify({
-        ...JSON.parse(localStorage.getItem("openclaw.control.settings.v1") ?? "{}"),
-        gatewayUrl: "wss://gateway-b.example:8443/openclaw",
+        ...JSON.parse(localStorage.getItem("mindcore.control.settings.v1") ?? "{}"),
+        gatewayUrl: "wss://gateway-b.example:8443/mindcore",
       }),
     );
 
     expect(loadSettings()).toMatchObject({
-      gatewayUrl: "wss://gateway-b.example:8443/openclaw",
+      gatewayUrl: "wss://gateway-b.example:8443/mindcore",
       sessionKey: "agent:test_new:main",
       lastActiveSessionKey: "agent:test_new:main",
     });
@@ -427,7 +427,7 @@ describe("loadSettings default gateway URL derivation", () => {
 
     for (let i = 0; i < 12; i += 1) {
       saveSettings({
-        gatewayUrl: `wss://gateway-${i}.example:8443/openclaw`,
+        gatewayUrl: `wss://gateway-${i}.example:8443/mindcore`,
         token: "",
         sessionKey: `agent:test_${i}:main`,
         lastActiveSessionKey: `agent:test_${i}:main`,
@@ -443,12 +443,12 @@ describe("loadSettings default gateway URL derivation", () => {
       });
     }
 
-    const persisted = JSON.parse(localStorage.getItem("openclaw.control.settings.v1") ?? "{}");
+    const persisted = JSON.parse(localStorage.getItem("mindcore.control.settings.v1") ?? "{}");
     const scopes = Object.keys(persisted.sessionsByGateway ?? {});
 
     expect(scopes).toHaveLength(10);
-    expect(scopes).not.toContain("wss://gateway-0.example:8443/openclaw");
-    expect(scopes).not.toContain("wss://gateway-1.example:8443/openclaw");
-    expect(scopes).toContain("wss://gateway-11.example:8443/openclaw");
+    expect(scopes).not.toContain("wss://gateway-0.example:8443/mindcore");
+    expect(scopes).not.toContain("wss://gateway-1.example:8443/mindcore");
+    expect(scopes).toContain("wss://gateway-11.example:8443/mindcore");
   });
 });

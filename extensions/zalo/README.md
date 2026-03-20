@@ -1,17 +1,17 @@
-# @openclaw/zalo
+# @mindcore/zalo
 
-Zalo channel plugin for OpenClaw (Bot API).
+Zalo channel plugin for MindCore (Bot API).
 
 ## Install (local checkout)
 
 ```bash
-openclaw plugins install ./extensions/zalo
+mindcore plugins install ./extensions/zalo
 ```
 
 ## Install (npm)
 
 ```bash
-openclaw plugins install @openclaw/zalo
+mindcore plugins install @mindcore/zalo
 ```
 
 Onboarding: select Zalo and confirm the install prompt to fetch the plugin automatically.

@@ -12,7 +12,7 @@ describe("resolveGlobalLane", () => {
   it("maps cron lane to nested lane to prevent deadlocks", () => {
     // When cron jobs trigger nested agent runs, the outer execution holds
     // the cron lane slot. Inner work must use a separate lane to avoid
-    // deadlock. See: https://github.com/openclaw/openclaw/issues/44805
+    // deadlock. See: https://github.com/mindcore/mindcore/issues/44805
     expect(resolveGlobalLane("cron")).toBe(CommandLane.Nested);
     expect(resolveGlobalLane("  cron  ")).toBe(CommandLane.Nested);
   });

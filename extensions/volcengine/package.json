@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/volcengine-provider",
+  "name": "@mindcore/volcengine-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Volcengine provider plugin",
+  "description": "MindCore Volcengine provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

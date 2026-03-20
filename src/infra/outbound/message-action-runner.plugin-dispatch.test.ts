@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { jsonResult } from "../../agents/tools/common.js";
 import type { ChannelPlugin } from "../../channels/plugins/types.js";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { MindCoreConfig } from "../../config/config.js";
 import { setActivePluginRegistry } from "../../plugins/runtime.js";
 import { createOutboundTestPlugin, createTestRegistry } from "../../test-utils/channel-plugins.js";
 import { runMessageAction } from "./message-action-runner.js";
@@ -68,7 +68,7 @@ describe("runMessageAction plugin dispatch", () => {
               enabled: true,
             },
           },
-        } as OpenClawConfig,
+        } as MindCoreConfig,
         action: "pin",
         params: {
           channel: "feishu",
@@ -84,7 +84,7 @@ describe("runMessageAction plugin dispatch", () => {
               enabled: true,
             },
           },
-        } as OpenClawConfig,
+        } as MindCoreConfig,
         action: "list-pins",
         params: {
           channel: "feishu",
@@ -151,7 +151,7 @@ describe("runMessageAction plugin dispatch", () => {
             enabled: true,
           },
         },
-      } as OpenClawConfig;
+      } as MindCoreConfig;
 
       const result = await runMessageAction({
         cfg,
@@ -227,7 +227,7 @@ describe("runMessageAction plugin dispatch", () => {
             enabled: true,
           },
         },
-      } as OpenClawConfig;
+      } as MindCoreConfig;
 
       const card = {
         type: "AdaptiveCard",
@@ -320,7 +320,7 @@ describe("runMessageAction plugin dispatch", () => {
               botToken: "tok",
             },
           },
-        } as OpenClawConfig,
+        } as MindCoreConfig,
         action: "poll",
         params: {
           channel: "telegram",
@@ -414,7 +414,7 @@ describe("runMessageAction plugin dispatch", () => {
         buttons: [{ label: "A", customId: "a" }],
       };
       const result = await runMessageAction({
-        cfg: {} as OpenClawConfig,
+        cfg: {} as MindCoreConfig,
         action: "send",
         params: {
           channel: "discord",
@@ -433,7 +433,7 @@ describe("runMessageAction plugin dispatch", () => {
     it("throws on invalid components JSON strings", async () => {
       await expect(
         runMessageAction({
-          cfg: {} as OpenClawConfig,
+          cfg: {} as MindCoreConfig,
           action: "send",
           params: {
             channel: "discord",
@@ -493,7 +493,7 @@ describe("runMessageAction plugin dispatch", () => {
       {
         name: "uses defaultAccountId override",
         args: {
-          cfg: {} as OpenClawConfig,
+          cfg: {} as MindCoreConfig,
           defaultAccountId: "ops",
         },
         expectedAccountId: "ops",
@@ -505,7 +505,7 @@ describe("runMessageAction plugin dispatch", () => {
             bindings: [
               { agentId: "agent-b", match: { channel: "discord", accountId: "account-b" } },
             ],
-          } as OpenClawConfig,
+          } as MindCoreConfig,
           agentId: "agent-b",
         },
         expectedAccountId: "account-b",

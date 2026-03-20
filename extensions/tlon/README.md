@@ -1,5 +1,5 @@
-# Tlon (OpenClaw plugin)
+# Tlon (MindCore plugin)
 
-Tlon/Urbit channel plugin for OpenClaw. Supports DMs, group mentions, and thread replies.
+Tlon/Urbit channel plugin for MindCore. Supports DMs, group mentions, and thread replies.
 
-Docs: https://docs.openclaw.ai/channels/tlon
+Docs: https://docs.mindcore.ai/channels/tlon

@@ -1,4 +1,4 @@
-import type { ChannelAccountSnapshot } from "openclaw/plugin-sdk/googlechat";
+import type { ChannelAccountSnapshot } from "mindcore/plugin-sdk/googlechat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   abortStartedAccount,

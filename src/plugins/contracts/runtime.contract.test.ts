@@ -117,7 +117,7 @@ describe("provider runtime contract", () => {
       });
 
       expect(hint).toContain("suggested profile: anthropic:oauth-user@example.com");
-      expect(hint).toContain("openclaw doctor --yes");
+      expect(hint).toContain("mindcore doctor --yes");
     });
 
     it("owns usage snapshot fetching", async () => {

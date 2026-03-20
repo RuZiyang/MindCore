@@ -5,7 +5,7 @@ import {
   readNumberParam,
   readReactionParams,
   readStringParam,
-} from "openclaw/plugin-sdk/matrix";
+} from "mindcore/plugin-sdk/matrix";
 import {
   deleteMatrixMessage,
   editMatrixMessage,

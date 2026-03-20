@@ -10,7 +10,7 @@ import {
 import { finalizeInboundContext } from "../../../src/auto-reply/reply/inbound-context.js";
 import { toLocationContext } from "../../../src/channels/location.js";
 import { recordInboundSession } from "../../../src/channels/session.js";
-import type { OpenClawConfig } from "../../../src/config/config.js";
+import type { MindCoreConfig } from "../../../src/config/config.js";
 import { readSessionUpdatedAt, resolveStorePath } from "../../../src/config/sessions.js";
 import type {
   TelegramDirectConfig,
@@ -39,7 +39,7 @@ import type { TelegramContext } from "./bot/types.js";
 import { resolveTelegramGroupPromptSettings } from "./group-config-helpers.js";
 
 export async function buildTelegramInboundContextPayload(params: {
-  cfg: OpenClawConfig;
+  cfg: MindCoreConfig;
   primaryCtx: TelegramContext;
   msg: TelegramContext["message"];
   allMedia: TelegramMediaRef[];

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/imessage",
+  "name": "@mindcore/imessage",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw iMessage channel plugin",
+  "description": "MindCore iMessage channel plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ],

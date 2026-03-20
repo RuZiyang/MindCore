@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/openrouter-provider",
+  "name": "@mindcore/openrouter-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw OpenRouter provider plugin",
+  "description": "MindCore OpenRouter provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

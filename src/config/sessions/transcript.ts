@@ -192,7 +192,7 @@ export async function appendAssistantMessageToSessionTranscript(params: {
     role: "assistant",
     content: [{ type: "text", text: mirrorText }],
     api: "openai-responses",
-    provider: "openclaw",
+    provider: "mindcore",
     model: "delivery-mirror",
     usage: {
       input: 0,

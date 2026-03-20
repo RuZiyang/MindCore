@@ -8,7 +8,7 @@ export {
 } from "./windows-spawn.js";
 export type {
   AnyAgentTool,
-  OpenClawPluginApi,
-  OpenClawPluginToolContext,
-  OpenClawPluginToolFactory,
+  MindCorePluginApi,
+  MindCorePluginToolContext,
+  MindCorePluginToolFactory,
 } from "../plugins/types.js";

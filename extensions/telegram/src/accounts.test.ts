@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { OpenClawConfig } from "../../../src/config/config.js";
+import type { MindCoreConfig } from "../../../src/config/config.js";
 import { withEnv } from "../../../src/test-utils/env.js";
 import {
   listTelegramAccountIds,
@@ -23,7 +23,7 @@ function expectNoMissingDefaultWarning() {
 
 function resolveAccountWithEnv(
   env: Record<string, string>,
-  cfg: OpenClawConfig,
+  cfg: MindCoreConfig,
   accountId?: string,
 ) {
   return withEnv(env, () => resolveTelegramAccount({ cfg, ...(accountId ? { accountId } : {}) }));
@@ -103,8 +103,8 @@ describe("resolveTelegramAccount", () => {
   });
 
   it("formats debug logs with inspect-style output when debug env is enabled", () => {
-    withEnv({ TELEGRAM_BOT_TOKEN: "", OPENCLAW_DEBUG_TELEGRAM_ACCOUNTS: "1" }, () => {
-      const cfg: OpenClawConfig = {
+    withEnv({ TELEGRAM_BOT_TOKEN: "", MINDCORE_DEBUG_TELEGRAM_ACCOUNTS: "1" }, () => {
+      const cfg: MindCoreConfig = {
         channels: {
           telegram: { accounts: { work: { botToken: "tok-work" } } },
         },
@@ -131,7 +131,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("warns when accounts.default is missing in multi-account setup (#32137)", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           accounts: { work: { botToken: "tok-work" }, alerts: { botToken: "tok-alerts" } },
@@ -145,7 +145,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("does not warn when accounts.default exists", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           accounts: { default: { botToken: "tok-default" }, work: { botToken: "tok-work" } },
@@ -158,7 +158,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("does not warn when defaultAccount is explicitly set", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           defaultAccount: "work",
@@ -172,7 +172,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("does not warn when only one non-default account is configured", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           accounts: { work: { botToken: "tok-work" } },
@@ -185,7 +185,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("warns only once per process lifetime", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           accounts: { work: { botToken: "tok-work" }, alerts: { botToken: "tok-alerts" } },
@@ -204,7 +204,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("prefers channels.telegram.defaultAccount when it matches a configured account", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           defaultAccount: "work",
@@ -217,7 +217,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("normalizes channels.telegram.defaultAccount before lookup", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           defaultAccount: "Router D",
@@ -230,7 +230,7 @@ describe("resolveDefaultTelegramAccountId", () => {
   });
 
   it("falls back when channels.telegram.defaultAccount is not configured", () => {
-    const cfg: OpenClawConfig = {
+    const cfg: MindCoreConfig = {
       channels: {
         telegram: {
           defaultAccount: "missing",
@@ -333,7 +333,7 @@ describe("resolveTelegramPollActionGateState", () => {
 });
 
 describe("resolveTelegramAccount groups inheritance (#30673)", () => {
-  const createMultiAccountGroupsConfig = (): OpenClawConfig => ({
+  const createMultiAccountGroupsConfig = (): MindCoreConfig => ({
     channels: {
       telegram: {
         groups: { "-100123": { requireMention: false } },
@@ -345,7 +345,7 @@ describe("resolveTelegramAccount groups inheritance (#30673)", () => {
     },
   });
 
-  const createDefaultAccountGroupsConfig = (includeDevAccount: boolean): OpenClawConfig => ({
+  const createDefaultAccountGroupsConfig = (includeDevAccount: boolean): MindCoreConfig => ({
     channels: {
       telegram: {
         groups: { "-100999": { requireMention: true } },

@@ -8,7 +8,7 @@ import {
   extensionForMime,
   extractOriginalFilename,
   getFileExtension,
-} from "openclaw/plugin-sdk/msteams";
+} from "mindcore/plugin-sdk/msteams";
 
 /**
  * Detect MIME type from URL extension or data URL.

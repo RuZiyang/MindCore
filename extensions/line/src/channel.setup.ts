@@ -2,9 +2,9 @@ import {
   buildChannelConfigSchema,
   LineConfigSchema,
   type ChannelPlugin,
-  type OpenClawConfig,
+  type MindCoreConfig,
   type ResolvedLineAccount,
-} from "openclaw/plugin-sdk/line";
+} from "mindcore/plugin-sdk/line";
 import {
   listLineAccountIds,
   resolveDefaultLineAccountId,
@@ -43,10 +43,10 @@ export const lineSetupPlugin: ChannelPlugin<ResolvedLineAccount> = {
   reload: { configPrefixes: ["channels.line"] },
   configSchema: buildChannelConfigSchema(LineConfigSchema),
   config: {
-    listAccountIds: (cfg: OpenClawConfig) => listLineAccountIds(cfg),
-    resolveAccount: (cfg: OpenClawConfig, accountId?: string | null) =>
+    listAccountIds: (cfg: MindCoreConfig) => listLineAccountIds(cfg),
+    resolveAccount: (cfg: MindCoreConfig, accountId?: string | null) =>
       resolveLineAccount({ cfg, accountId: accountId ?? undefined }),
-    defaultAccountId: (cfg: OpenClawConfig) => resolveDefaultLineAccountId(cfg),
+    defaultAccountId: (cfg: MindCoreConfig) => resolveDefaultLineAccountId(cfg),
     isConfigured: (account) =>
       Boolean(account.channelAccessToken?.trim() && account.channelSecret?.trim()),
     describeAccount: (account) => ({

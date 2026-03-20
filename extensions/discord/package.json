@@ -1,9 +1,9 @@
 {
-  "name": "@openclaw/discord",
+  "name": "@mindcore/discord",
   "version": "2026.3.14",
-  "description": "OpenClaw Discord channel plugin",
+  "description": "MindCore Discord channel plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ],

@@ -1,14 +1,14 @@
-import type { OpenClawPluginApi } from "openclaw/plugin-sdk/googlechat";
-import { emptyPluginConfigSchema } from "openclaw/plugin-sdk/googlechat";
+import type { MindCorePluginApi } from "mindcore/plugin-sdk/googlechat";
+import { emptyPluginConfigSchema } from "mindcore/plugin-sdk/googlechat";
 import { googlechatPlugin } from "./src/channel.js";
 import { setGoogleChatRuntime } from "./src/runtime.js";
 
 const plugin = {
   id: "googlechat",
   name: "Google Chat",
-  description: "OpenClaw Google Chat channel plugin",
+  description: "MindCore Google Chat channel plugin",
   configSchema: emptyPluginConfigSchema(),
-  register(api: OpenClawPluginApi) {
+  register(api: MindCorePluginApi) {
     setGoogleChatRuntime(api.runtime);
     api.registerChannel(googlechatPlugin);
   },

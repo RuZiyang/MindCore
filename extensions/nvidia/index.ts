@@ -1,4 +1,4 @@
-import { emptyPluginConfigSchema, type OpenClawPluginApi } from "openclaw/plugin-sdk/core";
+import { emptyPluginConfigSchema, type MindCorePluginApi } from "mindcore/plugin-sdk/core";
 import { buildNvidiaProvider } from "../../src/agents/models-config.providers.static.js";
 
 const PROVIDER_ID = "nvidia";
@@ -8,7 +8,7 @@ const nvidiaPlugin = {
   name: "NVIDIA Provider",
   description: "Bundled NVIDIA provider plugin",
   configSchema: emptyPluginConfigSchema(),
-  register(api: OpenClawPluginApi) {
+  register(api: MindCorePluginApi) {
     api.registerProvider({
       id: PROVIDER_ID,
       label: "NVIDIA",

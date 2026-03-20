@@ -2,7 +2,7 @@ export type { IMessageAccountConfig } from "../config/types.js";
 export type {
   ChannelMessageActionContext,
   ChannelPlugin,
-  OpenClawPluginApi,
+  MindCorePluginApi,
   PluginRuntime,
 } from "./channel-plugin-common.js";
 export {

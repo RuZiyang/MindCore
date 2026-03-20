@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/vllm-provider",
+  "name": "@mindcore/vllm-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw vLLM provider plugin",
+  "description": "MindCore vLLM provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

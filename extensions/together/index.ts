@@ -1,4 +1,4 @@
-import { emptyPluginConfigSchema, type OpenClawPluginApi } from "openclaw/plugin-sdk/core";
+import { emptyPluginConfigSchema, type MindCorePluginApi } from "mindcore/plugin-sdk/core";
 import { buildTogetherProvider } from "../../src/agents/models-config.providers.static.js";
 import {
   applyTogetherConfig,
@@ -13,7 +13,7 @@ const togetherPlugin = {
   name: "Together Provider",
   description: "Bundled Together provider plugin",
   configSchema: emptyPluginConfigSchema(),
-  register(api: OpenClawPluginApi) {
+  register(api: MindCorePluginApi) {
     api.registerProvider({
       id: PROVIDER_ID,
       label: "Together",

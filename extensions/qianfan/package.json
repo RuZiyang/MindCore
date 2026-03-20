@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/qianfan-provider",
+  "name": "@mindcore/qianfan-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Qianfan provider plugin",
+  "description": "MindCore Qianfan provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

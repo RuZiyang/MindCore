@@ -1,5 +1,5 @@
 import { normalizeProviderIdForAuth } from "../agents/model-selection.js";
-import type { OpenClawConfig } from "../config/config.js";
+import type { MindCoreConfig } from "../config/config.js";
 import { loadPluginManifestRegistry } from "./manifest-registry.js";
 
 export type ProviderAuthChoiceMetadata = {
@@ -27,7 +27,7 @@ export type ProviderOnboardAuthFlag = {
 };
 
 export function resolveManifestProviderAuthChoices(params?: {
-  config?: OpenClawConfig;
+  config?: MindCoreConfig;
   workspaceDir?: string;
   env?: NodeJS.ProcessEnv;
 }): ProviderAuthChoiceMetadata[] {
@@ -35,6 +35,7 @@ export function resolveManifestProviderAuthChoices(params?: {
     config: params?.config,
     workspaceDir: params?.workspaceDir,
     env: params?.env,
+    cache: true,
   });
 
   return registry.plugins.flatMap((plugin) =>
@@ -59,7 +60,7 @@ export function resolveManifestProviderAuthChoices(params?: {
 export function resolveManifestProviderAuthChoice(
   choiceId: string,
   params?: {
-    config?: OpenClawConfig;
+    config?: MindCoreConfig;
     workspaceDir?: string;
     env?: NodeJS.ProcessEnv;
   },
@@ -75,7 +76,7 @@ export function resolveManifestProviderAuthChoice(
 
 export function resolveManifestProviderApiKeyChoice(params: {
   providerId: string;
-  config?: OpenClawConfig;
+  config?: MindCoreConfig;
   workspaceDir?: string;
   env?: NodeJS.ProcessEnv;
 }): ProviderAuthChoiceMetadata | undefined {
@@ -93,7 +94,7 @@ export function resolveManifestProviderApiKeyChoice(params: {
 }
 
 export function resolveManifestProviderOnboardAuthFlags(params?: {
-  config?: OpenClawConfig;
+  config?: MindCoreConfig;
   workspaceDir?: string;
   env?: NodeJS.ProcessEnv;
 }): ProviderOnboardAuthFlag[] {

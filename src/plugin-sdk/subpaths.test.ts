@@ -1,31 +1,31 @@
-import * as extensionApi from "openclaw/extension-api";
-import * as compatSdk from "openclaw/plugin-sdk/compat";
-import * as coreSdk from "openclaw/plugin-sdk/core";
+import * as extensionApi from "mindcore/extension-api";
+import * as compatSdk from "mindcore/plugin-sdk/compat";
+import * as coreSdk from "mindcore/plugin-sdk/core";
 import type {
   ChannelMessageActionContext as CoreChannelMessageActionContext,
-  OpenClawPluginApi as CoreOpenClawPluginApi,
+  MindCorePluginApi as CoreMindCorePluginApi,
   PluginRuntime as CorePluginRuntime,
-} from "openclaw/plugin-sdk/core";
-import * as discordSdk from "openclaw/plugin-sdk/discord";
-import * as imessageSdk from "openclaw/plugin-sdk/imessage";
-import * as lineSdk from "openclaw/plugin-sdk/line";
-import * as msteamsSdk from "openclaw/plugin-sdk/msteams";
-import * as nostrSdk from "openclaw/plugin-sdk/nostr";
-import * as ollamaSetupSdk from "openclaw/plugin-sdk/ollama-setup";
-import * as providerSetupSdk from "openclaw/plugin-sdk/provider-setup";
-import * as sandboxSdk from "openclaw/plugin-sdk/sandbox";
-import * as selfHostedProviderSetupSdk from "openclaw/plugin-sdk/self-hosted-provider-setup";
-import * as signalSdk from "openclaw/plugin-sdk/signal";
-import * as slackSdk from "openclaw/plugin-sdk/slack";
-import * as telegramSdk from "openclaw/plugin-sdk/telegram";
-import * as whatsappSdk from "openclaw/plugin-sdk/whatsapp";
+} from "mindcore/plugin-sdk/core";
+import * as discordSdk from "mindcore/plugin-sdk/discord";
+import * as imessageSdk from "mindcore/plugin-sdk/imessage";
+import * as lineSdk from "mindcore/plugin-sdk/line";
+import * as msteamsSdk from "mindcore/plugin-sdk/msteams";
+import * as nostrSdk from "mindcore/plugin-sdk/nostr";
+import * as ollamaSetupSdk from "mindcore/plugin-sdk/ollama-setup";
+import * as providerSetupSdk from "mindcore/plugin-sdk/provider-setup";
+import * as sandboxSdk from "mindcore/plugin-sdk/sandbox";
+import * as selfHostedProviderSetupSdk from "mindcore/plugin-sdk/self-hosted-provider-setup";
+import * as signalSdk from "mindcore/plugin-sdk/signal";
+import * as slackSdk from "mindcore/plugin-sdk/slack";
+import * as telegramSdk from "mindcore/plugin-sdk/telegram";
+import * as whatsappSdk from "mindcore/plugin-sdk/whatsapp";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import type { ChannelMessageActionContext } from "../channels/plugins/types.js";
 import type { PluginRuntime } from "../plugins/runtime/types.js";
-import type { OpenClawPluginApi } from "../plugins/types.js";
+import type { MindCorePluginApi } from "../plugins/types.js";
 import type {
   ChannelMessageActionContext as SharedChannelMessageActionContext,
-  OpenClawPluginApi as SharedOpenClawPluginApi,
+  MindCorePluginApi as SharedMindCorePluginApi,
   PluginRuntime as SharedPluginRuntime,
 } from "./channel-plugin-common.js";
 import { pluginSdkSubpaths } from "./entrypoints.js";
@@ -34,7 +34,7 @@ const importPluginSdkSubpath = (specifier: string) => import(/* @vite-ignore */ 
 
 const bundledExtensionSubpathLoaders = pluginSdkSubpaths.map((id: string) => ({
   id,
-  load: () => importPluginSdkSubpath(`openclaw/plugin-sdk/${id}`),
+  load: () => importPluginSdkSubpath(`mindcore/plugin-sdk/${id}`),
 }));
 
 const asExports = (mod: object) => mod as Record<string, unknown>;
@@ -88,13 +88,13 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("exports shared core types used by bundled channels", () => {
-    expectTypeOf<CoreOpenClawPluginApi>().toMatchTypeOf<OpenClawPluginApi>();
+    expectTypeOf<CoreMindCorePluginApi>().toMatchTypeOf<MindCorePluginApi>();
     expectTypeOf<CorePluginRuntime>().toMatchTypeOf<PluginRuntime>();
     expectTypeOf<CoreChannelMessageActionContext>().toMatchTypeOf<ChannelMessageActionContext>();
   });
 
   it("keeps core shared types aligned with the channel prelude", () => {
-    expectTypeOf<CoreOpenClawPluginApi>().toMatchTypeOf<SharedOpenClawPluginApi>();
+    expectTypeOf<CoreMindCorePluginApi>().toMatchTypeOf<SharedMindCorePluginApi>();
     expectTypeOf<CorePluginRuntime>().toMatchTypeOf<SharedPluginRuntime>();
     expectTypeOf<CoreChannelMessageActionContext>().toMatchTypeOf<SharedChannelMessageActionContext>();
   });
@@ -135,7 +135,7 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("exports IRC helpers", async () => {
-    const ircSdk = await import("openclaw/plugin-sdk/irc");
+    const ircSdk = await import("mindcore/plugin-sdk/irc");
     expect(typeof ircSdk.resolveIrcAccount).toBe("function");
     expect(typeof ircSdk.ircSetupWizard).toBe("object");
     expect(typeof ircSdk.ircSetupAdapter).toBe("object");
@@ -150,7 +150,7 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("exports Feishu helpers", async () => {
-    const feishuSdk = await import("openclaw/plugin-sdk/feishu");
+    const feishuSdk = await import("mindcore/plugin-sdk/feishu");
     expect(typeof feishuSdk.feishuSetupWizard).toBe("object");
     expect(typeof feishuSdk.feishuSetupAdapter).toBe("object");
   });
@@ -175,38 +175,38 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("exports Google Chat helpers", async () => {
-    const googlechatSdk = await import("openclaw/plugin-sdk/googlechat");
+    const googlechatSdk = await import("mindcore/plugin-sdk/googlechat");
     expect(typeof googlechatSdk.googlechatSetupWizard).toBe("object");
     expect(typeof googlechatSdk.googlechatSetupAdapter).toBe("object");
   });
 
   it("exports Zalo helpers", async () => {
-    const zaloSdk = await import("openclaw/plugin-sdk/zalo");
+    const zaloSdk = await import("mindcore/plugin-sdk/zalo");
     expect(typeof zaloSdk.zaloSetupWizard).toBe("object");
     expect(typeof zaloSdk.zaloSetupAdapter).toBe("object");
   });
 
   it("exports Synology Chat helpers", async () => {
-    const synologyChatSdk = await import("openclaw/plugin-sdk/synology-chat");
+    const synologyChatSdk = await import("mindcore/plugin-sdk/synology-chat");
     expect(typeof synologyChatSdk.synologyChatSetupWizard).toBe("object");
     expect(typeof synologyChatSdk.synologyChatSetupAdapter).toBe("object");
   });
 
   it("exports Zalouser helpers", async () => {
-    const zalouserSdk = await import("openclaw/plugin-sdk/zalouser");
+    const zalouserSdk = await import("mindcore/plugin-sdk/zalouser");
     expect(typeof zalouserSdk.zalouserSetupWizard).toBe("object");
     expect(typeof zalouserSdk.zalouserSetupAdapter).toBe("object");
   });
 
   it("exports Tlon helpers", async () => {
-    const tlonSdk = await import("openclaw/plugin-sdk/tlon");
+    const tlonSdk = await import("mindcore/plugin-sdk/tlon");
     expect(typeof tlonSdk.fetchWithSsrFGuard).toBe("function");
     expect(typeof tlonSdk.tlonSetupWizard).toBe("object");
     expect(typeof tlonSdk.tlonSetupAdapter).toBe("object");
   });
 
   it("exports acpx helpers", async () => {
-    const acpxSdk = await import("openclaw/plugin-sdk/acpx");
+    const acpxSdk = await import("mindcore/plugin-sdk/acpx");
     expect(typeof acpxSdk.listKnownProviderAuthEnvVarNames).toBe("function");
     expect(typeof acpxSdk.omitEnvKeysCaseInsensitive).toBe("function");
   });
@@ -220,26 +220,26 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("keeps the newly added bundled plugin-sdk contracts available", async () => {
-    const bluebubbles = await import("openclaw/plugin-sdk/bluebubbles");
+    const bluebubbles = await import("mindcore/plugin-sdk/bluebubbles");
     expect(typeof bluebubbles.parseFiniteNumber).toBe("function");
 
-    const matrix = await import("openclaw/plugin-sdk/matrix");
+    const matrix = await import("mindcore/plugin-sdk/matrix");
     expect(typeof matrix.matrixSetupWizard).toBe("object");
     expect(typeof matrix.matrixSetupAdapter).toBe("object");
 
-    const mattermost = await import("openclaw/plugin-sdk/mattermost");
+    const mattermost = await import("mindcore/plugin-sdk/mattermost");
     expect(typeof mattermost.parseStrictPositiveInteger).toBe("function");
 
-    const nextcloudTalk = await import("openclaw/plugin-sdk/nextcloud-talk");
+    const nextcloudTalk = await import("mindcore/plugin-sdk/nextcloud-talk");
     expect(typeof nextcloudTalk.waitForAbortSignal).toBe("function");
 
-    const twitch = await import("openclaw/plugin-sdk/twitch");
+    const twitch = await import("mindcore/plugin-sdk/twitch");
     expect(typeof twitch.DEFAULT_ACCOUNT_ID).toBe("string");
     expect(typeof twitch.normalizeAccountId).toBe("function");
     expect(typeof twitch.twitchSetupWizard).toBe("object");
     expect(typeof twitch.twitchSetupAdapter).toBe("object");
 
-    const zalo = await import("openclaw/plugin-sdk/zalo");
+    const zalo = await import("mindcore/plugin-sdk/zalo");
     expect(typeof zalo.resolveClientIp).toBe("function");
   });
 

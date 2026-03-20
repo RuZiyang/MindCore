@@ -29,7 +29,7 @@ Cover:
 
 ```bash
 export OPENCLAW_PARALLELS_DISCORD_TOKEN="$(
-  ssh peters-mac-studio-1 'jq -r ".channels.discord.token" ~/.openclaw/openclaw.json' | tr -d '\n'
+  ssh peters-mac-studio-1 'jq -r ".channels.discord.token" ~/.mindcore/mindcore.json' | tr -d '\n'
 )"
 
 pnpm test:parallels:macos \
@@ -43,11 +43,11 @@ pnpm test:parallels:macos \
 
 - Snapshot target: closest to `macOS 26.3.1 fresh`.
 - Harness configures Discord inside the guest; no checked-in token/config.
-- Use the `openclaw` wrapper for guest `message send/read`; `node openclaw.mjs message ...` does not expose the lazy message subcommands the same way.
+- Use the `mindcore` wrapper for guest `message send/read`; `node mindcore.mjs message ...` does not expose the lazy message subcommands the same way.
 - Write `channels.discord.guilds` in one JSON object (`--strict-json`), not dotted `config set channels.discord.guilds.<snowflake>...` paths; numeric snowflakes get treated like array indexes.
 - Avoid `prlctl enter` / expect for long Discord setup scripts; it line-wraps/corrupts long commands. Use `prlctl exec --current-user /bin/sh -lc ...` for the Discord config phase.
 - Harness cleanup deletes the temporary Discord smoke messages at exit.
-- Per-phase logs: `/tmp/openclaw-parallels-smoke.*`
+- Per-phase logs: `/tmp/mindcore-parallels-smoke.*`
 - Machine summary: pass `--json`
 - If roundtrip flakes, inspect `fresh.discord-roundtrip.log` and `discord-last-readback.json` in the run dir first.
 
@@ -56,4 +56,4 @@ pnpm test:parallels:macos \
 - fresh lane or upgrade lane requested passes
 - summary reports `discord=pass` for that lane
 - guest outbound nonce appears in channel history
-- host inbound nonce appears in `openclaw message read` output
+- host inbound nonce appears in `mindcore message read` output

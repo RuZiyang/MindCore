@@ -1,5 +1,5 @@
 export type {
-  OpenClawPluginApi,
+  MindCorePluginApi,
   ProviderAuthContext,
   ProviderAuthMethodNonInteractiveContext,
   ProviderAuthResult,

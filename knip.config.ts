@@ -1,5 +1,5 @@
 const rootEntries = [
-  "openclaw.mjs!",
+  "mindcore.mjs!",
   "src/index.ts!",
   "src/entry.ts!",
   "src/cli/daemon-cli.ts!",
@@ -97,7 +97,7 @@ const config = {
     "extensions/*": {
       entry: ["index.ts!"],
       project: ["index.ts!", "src/**/*.ts!"],
-      ignoreDependencies: ["openclaw"],
+      ignoreDependencies: ["mindcore"],
     },
   },
 } as const;

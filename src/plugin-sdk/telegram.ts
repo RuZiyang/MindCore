@@ -3,12 +3,12 @@ export type {
   ChannelGatewayContext,
   ChannelMessageActionAdapter,
 } from "../channels/plugins/types.js";
-export type { OpenClawConfig } from "../config/config.js";
+export type { MindCoreConfig } from "../config/config.js";
 export type { TelegramAccountConfig, TelegramActionConfig } from "../config/types.js";
 export type {
   ChannelMessageActionContext,
   ChannelPlugin,
-  OpenClawPluginApi,
+  MindCorePluginApi,
   PluginRuntime,
 } from "./channel-plugin-common.js";
 export {

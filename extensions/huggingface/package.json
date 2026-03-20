@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/huggingface-provider",
+  "name": "@mindcore/huggingface-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Hugging Face provider plugin",
+  "description": "MindCore Hugging Face provider plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]

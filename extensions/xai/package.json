@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/xai-plugin",
+  "name": "@mindcore/xai-plugin",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw xAI plugin",
+  "description": "MindCore xAI plugin",
   "type": "module",
-  "openclaw": {
+  "mindcore": {
     "extensions": [
       "./index.ts"
     ]
